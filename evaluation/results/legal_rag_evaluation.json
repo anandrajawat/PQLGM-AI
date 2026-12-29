@@ -1,0 +1,82 @@
+{
+  "experiment": "Exp 9: Legal RAG Provision Mapping Accuracy",
+  "vector_backend": "faiss_tfidf_cosine",
+  "num_queries": 12,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "query_details": [
+    {
+      "query": "Replace RSA-2048 and ECDH key transport against HNDL threats",
+      "expected": "NIST-FIPS-203-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-203-S4"
+    },
+    {
+      "query": "Quantum-resistant digital signature ML-DSA replacing ECDSA blockchain",
+      "expected": "NIST-FIPS-204-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-204-S4"
+    },
+    {
+      "query": "Stateless hash-based SLH-DSA signature for firmware root CA",
+      "expected": "NIST-FIPS-205-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-205-S4"
+    },
+    {
+      "query": "EU AI Act cybersecurity robustness adversarial model integrity",
+      "expected": "EU-AI-ACT-ART-15",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-15"
+    },
+    {
+      "query": "AI explainability transparency human oversight SHAP",
+      "expected": "EU-AI-ACT-ART-13",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-13"
+    },
+    {
+      "query": "GDPR state of the art encryption security of processing personal data",
+      "expected": "EU-GDPR-ART-32",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-32"
+    },
+    {
+      "query": "GDPR 72 hours personal data breach notification",
+      "expected": "EU-GDPR-ART-33",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-33"
+    },
+    {
+      "query": "FATF virtual assets VASP wallet travel rule blockchain AML",
+      "expected": "FATF-VA-2021-REC15",
+      "rank": 1,
+      "top_1": "FATF-VA-2021-REC15"
+    },
+    {
+      "query": "India DPDP Act 2023 reasonable security safeguards MeitY",
+      "expected": "IN-DPDP-ACT-S8",
+      "rank": 1,
+      "top_1": "IN-DPDP-ACT-S8"
+    },
+    {
+      "query": "India CERT-In 6 hours cyber incident reporting 180 days log retention",
+      "expected": "IN-CERTIN-2022-S70B",
+      "rank": 1,
+      "top_1": "IN-CERTIN-2022-S70B"
+    },
+    {
+      "query": "India IT Act Section 43A compensation sensitive personal data",
+      "expected": "IN-ITACT-S43A",
+      "rank": 1,
+      "top_1": "IN-ITACT-S43A"
+    },
+    {
+      "query": "NIST Cybersecurity Framework 2.0 PR.DS data security inventory",
+      "expected": "NIST-CSF-2.0-PR.DS",
+      "rank": 1,
+      "top_1": "NIST-CSF-2.0-PR.DS"
+    }
+  ]
+}

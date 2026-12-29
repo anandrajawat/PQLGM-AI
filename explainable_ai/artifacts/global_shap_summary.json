@@ -1,0 +1,467 @@
+{
+  "explainer": "SHAP TreeExplainer (XGBoost Vulnerability Model)",
+  "sample_size": 1200,
+  "global_feature_importance": [
+    {
+      "feature": "quantum_security_bits_theory",
+      "mean_abs_shap": 1.71561
+    },
+    {
+      "feature": "data_lifetime_years",
+      "mean_abs_shap": 0.48047
+    },
+    {
+      "feature": "sig_failure_rate",
+      "mean_abs_shap": 0.3106
+    },
+    {
+      "feature": "hsm_backed",
+      "mean_abs_shap": 0.27784
+    },
+    {
+      "feature": "nist_pqc_level",
+      "mean_abs_shap": 0.26545
+    },
+    {
+      "feature": "adversarial_score",
+      "mean_abs_shap": 0.22698
+    },
+    {
+      "feature": "key_age_ratio",
+      "mean_abs_shap": 0.2267
+    },
+    {
+      "feature": "migration_status_completed",
+      "mean_abs_shap": 0.16016
+    },
+    {
+      "feature": "crqc_horizon_years",
+      "mean_abs_shap": 0.16
+    },
+    {
+      "feature": "migration_time_years",
+      "mean_abs_shap": 0.08396
+    },
+    {
+      "feature": "is_pqc",
+      "mean_abs_shap": 0.0651
+    },
+    {
+      "feature": "integrity_drift",
+      "mean_abs_shap": 0.06096
+    },
+    {
+      "feature": "auth_failure_count",
+      "mean_abs_shap": 0.04984
+    },
+    {
+      "feature": "event_frequency_per_min",
+      "mean_abs_shap": 0.04852
+    },
+    {
+      "feature": "classical_security_bits",
+      "mean_abs_shap": 0.02254
+    },
+    {
+      "feature": "op_latency_us",
+      "mean_abs_shap": 0.01641
+    },
+    {
+      "feature": "algorithm_family_AES",
+      "mean_abs_shap": 0.01547
+    },
+    {
+      "feature": "signature_or_ct_bytes",
+      "mean_abs_shap": 0.01276
+    },
+    {
+      "feature": "algorithm_family_ECC",
+      "mean_abs_shap": 0.00916
+    },
+    {
+      "feature": "pub_key_bytes",
+      "mean_abs_shap": 0.00857
+    }
+  ],
+  "per_class_importance": {
+    "Low": [
+      {
+        "feature": "quantum_security_bits_theory",
+        "mean_abs_shap": 2.01132
+      },
+      {
+        "feature": "data_lifetime_years",
+        "mean_abs_shap": 0.55106
+      },
+      {
+        "feature": "hsm_backed",
+        "mean_abs_shap": 0.4894
+      },
+      {
+        "feature": "key_age_ratio",
+        "mean_abs_shap": 0.30266
+      },
+      {
+        "feature": "nist_pqc_level",
+        "mean_abs_shap": 0.26021
+      },
+      {
+        "feature": "sig_failure_rate",
+        "mean_abs_shap": 0.20663
+      },
+      {
+        "feature": "migration_status_completed",
+        "mean_abs_shap": 0.1961
+      },
+      {
+        "feature": "crqc_horizon_years",
+        "mean_abs_shap": 0.18856
+      },
+      {
+        "feature": "adversarial_score",
+        "mean_abs_shap": 0.14127
+      },
+      {
+        "feature": "migration_time_years",
+        "mean_abs_shap": 0.0798
+      }
+    ],
+    "Medium": [
+      {
+        "feature": "quantum_security_bits_theory",
+        "mean_abs_shap": 0.58849
+      },
+      {
+        "feature": "data_lifetime_years",
+        "mean_abs_shap": 0.22234
+      },
+      {
+        "feature": "sig_failure_rate",
+        "mean_abs_shap": 0.12468
+      },
+      {
+        "feature": "migration_status_completed",
+        "mean_abs_shap": 0.12042
+      },
+      {
+        "feature": "key_age_ratio",
+        "mean_abs_shap": 0.09924
+      },
+      {
+        "feature": "is_pqc",
+        "mean_abs_shap": 0.09647
+      },
+      {
+        "feature": "hsm_backed",
+        "mean_abs_shap": 0.09627
+      },
+      {
+        "feature": "nist_pqc_level",
+        "mean_abs_shap": 0.08884
+      },
+      {
+        "feature": "adversarial_score",
+        "mean_abs_shap": 0.07133
+      },
+      {
+        "feature": "crqc_horizon_years",
+        "mean_abs_shap": 0.0531
+      }
+    ],
+    "High": [
+      {
+        "feature": "quantum_security_bits_theory",
+        "mean_abs_shap": 2.20726
+      },
+      {
+        "feature": "data_lifetime_years",
+        "mean_abs_shap": 0.38445
+      },
+      {
+        "feature": "sig_failure_rate",
+        "mean_abs_shap": 0.30526
+      },
+      {
+        "feature": "nist_pqc_level",
+        "mean_abs_shap": 0.27313
+      },
+      {
+        "feature": "hsm_backed",
+        "mean_abs_shap": 0.25949
+      },
+      {
+        "feature": "adversarial_score",
+        "mean_abs_shap": 0.2381
+      },
+      {
+        "feature": "key_age_ratio",
+        "mean_abs_shap": 0.20923
+      },
+      {
+        "feature": "migration_status_completed",
+        "mean_abs_shap": 0.16099
+      },
+      {
+        "feature": "crqc_horizon_years",
+        "mean_abs_shap": 0.14181
+      },
+      {
+        "feature": "is_pqc",
+        "mean_abs_shap": 0.08791
+      }
+    ],
+    "Critical": [
+      {
+        "feature": "quantum_security_bits_theory",
+        "mean_abs_shap": 2.05539
+      },
+      {
+        "feature": "data_lifetime_years",
+        "mean_abs_shap": 0.76402
+      },
+      {
+        "feature": "sig_failure_rate",
+        "mean_abs_shap": 0.60582
+      },
+      {
+        "feature": "adversarial_score",
+        "mean_abs_shap": 0.45725
+      },
+      {
+        "feature": "nist_pqc_level",
+        "mean_abs_shap": 0.43964
+      },
+      {
+        "feature": "key_age_ratio",
+        "mean_abs_shap": 0.29564
+      },
+      {
+        "feature": "hsm_backed",
+        "mean_abs_shap": 0.26619
+      },
+      {
+        "feature": "crqc_horizon_years",
+        "mean_abs_shap": 0.25653
+      },
+      {
+        "feature": "migration_status_completed",
+        "mean_abs_shap": 0.16314
+      },
+      {
+        "feature": "migration_time_years",
+        "mean_abs_shap": 0.15732
+      }
+    ]
+  },
+  "local_examples": [
+    {
+      "predicted_class": "Low",
+      "confidence": 0.6678,
+      "class_probabilities": {
+        "Low": 0.6678,
+        "Medium": 0.3303,
+        "High": 0.0018,
+        "Critical": 0.0001
+      },
+      "top_contributions": [
+        {
+          "feature": "quantum_security_bits_theory",
+          "shap_value": 1.50965,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "data_lifetime_years",
+          "shap_value": -1.08886,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "key_age_ratio",
+          "shap_value": -0.7443,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "migration_status_completed",
+          "shap_value": 0.64129,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hsm_backed",
+          "shap_value": -0.23493,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "nist_pqc_level",
+          "shap_value": 0.19426,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "adversarial_score",
+          "shap_value": 0.17884,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_pqc",
+          "shap_value": 0.05766,
+          "direction": "increases_risk"
+        }
+      ]
+    },
+    {
+      "predicted_class": "Medium",
+      "confidence": 0.707,
+      "class_probabilities": {
+        "Low": 0.0135,
+        "Medium": 0.707,
+        "High": 0.2789,
+        "Critical": 0.0006
+      },
+      "top_contributions": [
+        {
+          "feature": "quantum_security_bits_theory",
+          "shap_value": 0.59999,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "data_lifetime_years",
+          "shap_value": 0.15825,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_pqc",
+          "shap_value": 0.09052,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "nist_pqc_level",
+          "shap_value": 0.0832,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hsm_backed",
+          "shap_value": -0.07396,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "key_age_ratio",
+          "shap_value": 0.03758,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "adversarial_score",
+          "shap_value": 0.02714,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "op_latency_us",
+          "shap_value": -0.02599,
+          "direction": "reduces_risk"
+        }
+      ]
+    },
+    {
+      "predicted_class": "High",
+      "confidence": 0.548,
+      "class_probabilities": {
+        "Low": 0.0517,
+        "Medium": 0.3847,
+        "High": 0.548,
+        "Critical": 0.0156
+      },
+      "top_contributions": [
+        {
+          "feature": "data_lifetime_years",
+          "shap_value": 1.13463,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "quantum_security_bits_theory",
+          "shap_value": 0.91191,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hsm_backed",
+          "shap_value": -0.46744,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "crqc_horizon_years",
+          "shap_value": -0.36013,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "key_age_ratio",
+          "shap_value": -0.19019,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "migration_time_years",
+          "shap_value": -0.17182,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "nist_pqc_level",
+          "shap_value": 0.08692,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "adversarial_score",
+          "shap_value": -0.07249,
+          "direction": "reduces_risk"
+        }
+      ]
+    },
+    {
+      "predicted_class": "Critical",
+      "confidence": 0.7289,
+      "class_probabilities": {
+        "Low": 0.0003,
+        "Medium": 0.0114,
+        "High": 0.2594,
+        "Critical": 0.7289
+      },
+      "top_contributions": [
+        {
+          "feature": "sig_failure_rate",
+          "shap_value": 1.49408,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "quantum_security_bits_theory",
+          "shap_value": 0.75744,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "auth_failure_count",
+          "shap_value": 0.60263,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "integrity_drift",
+          "shap_value": 0.46203,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "nist_pqc_level",
+          "shap_value": 0.39714,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "data_lifetime_years",
+          "shap_value": -0.37407,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "key_age_ratio",
+          "shap_value": 0.34101,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "crqc_horizon_years",
+          "shap_value": 0.31573,
+          "direction": "increases_risk"
+        }
+      ]
+    }
+  ],
+  "integrity_note": "SHAP attributions reflect statistical feature influence on the trained ML model and do NOT constitute mathematical proof of cryptographic security."
+}

@@ -1,0 +1,317 @@
+{
+  "experiment": "Exp 7 & 8: Classical vs PQC Blockchain Verification & Hybrid Migration Overhead",
+  "environment": "Local Python PQC Blockchain Testbed (pqcrypto PQClean C + OpenSSL cryptography)",
+  "tamper_detection_test_passed": true,
+  "algorithm_benchmarks": [
+    {
+      "algorithm": "ECDSA-secp256k1",
+      "is_pqc": false,
+      "is_hybrid": false,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 65,
+      "signature_bytes": 71,
+      "tx_payload_overhead_bytes": 246,
+      "block_signature_bytes": 2130,
+      "mean_keygen_us": 374.11,
+      "mean_sign_us": 1336.74,
+      "mean_verify_us": 203.99,
+      "verify_only_tps_single_core": 4902.2,
+      "estimated_evm_calldata_gas": 24936,
+      "wall_time_s": 0.0593,
+      "block_hash_sha3_256": "8db637c0d4f9f994fb95c9d3b7368373e8467103b63249b84d59beb23dc0687f",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 1.0,
+      "verify_latency_ratio_vs_ecdsa": 1.0,
+      "gas_ratio_vs_ecdsa": 1.0
+    },
+    {
+      "algorithm": "Ed25519",
+      "is_pqc": false,
+      "is_hybrid": false,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 32,
+      "signature_bytes": 64,
+      "tx_payload_overhead_bytes": 206,
+      "block_signature_bytes": 1920,
+      "mean_keygen_us": 40.05,
+      "mean_sign_us": 27.68,
+      "mean_verify_us": 82.2,
+      "verify_only_tps_single_core": 12165.9,
+      "estimated_evm_calldata_gas": 24296,
+      "wall_time_s": 0.0047,
+      "block_hash_sha3_256": "b0f3b362aca09cd2900cea9c3d2ece3a253ecf403f7cc7f4af457126e155b2c7",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 0.9,
+      "verify_latency_ratio_vs_ecdsa": 0.4,
+      "gas_ratio_vs_ecdsa": 0.97
+    },
+    {
+      "algorithm": "RSA-2048",
+      "is_pqc": false,
+      "is_hybrid": false,
+      "tx_count": 15,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 294,
+      "signature_bytes": 256,
+      "tx_payload_overhead_bytes": 660,
+      "block_signature_bytes": 3840,
+      "mean_keygen_us": 31484.2,
+      "mean_sign_us": 817.14,
+      "mean_verify_us": 45.59,
+      "verify_only_tps_single_core": 21932.4,
+      "estimated_evm_calldata_gas": 31560,
+      "wall_time_s": 0.4856,
+      "block_hash_sha3_256": "16c35f0d1e4b077b5cb309c461c03502d8a36b50cc89847285a3a1bc25a578cd",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 3.61,
+      "verify_latency_ratio_vs_ecdsa": 0.22,
+      "gas_ratio_vs_ecdsa": 1.27
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "is_pqc": true,
+      "is_hybrid": false,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 1312,
+      "signature_bytes": 2420,
+      "tx_payload_overhead_bytes": 3842,
+      "block_signature_bytes": 72600,
+      "mean_keygen_us": 118.19,
+      "mean_sign_us": 3686.13,
+      "mean_verify_us": 65.15,
+      "verify_only_tps_single_core": 15349.2,
+      "estimated_evm_calldata_gas": 82472,
+      "wall_time_s": 0.1164,
+      "block_hash_sha3_256": "023b1661623f4f8fd59a60d5de898767203f16a233d461b1a121904c0016e29c",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 34.08,
+      "verify_latency_ratio_vs_ecdsa": 0.32,
+      "gas_ratio_vs_ecdsa": 3.31
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "is_pqc": true,
+      "is_hybrid": false,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 1952,
+      "signature_bytes": 3309,
+      "tx_payload_overhead_bytes": 5371,
+      "block_signature_bytes": 99270,
+      "mean_keygen_us": 137.32,
+      "mean_sign_us": 5158.53,
+      "mean_verify_us": 103.93,
+      "verify_only_tps_single_core": 9621.8,
+      "estimated_evm_calldata_gas": 106936,
+      "wall_time_s": 0.1624,
+      "block_hash_sha3_256": "f9da030c5a4da9efa8c232dda0ec802ebc917471e2f7c1ce61c73d9c9bdd06ac",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 46.61,
+      "verify_latency_ratio_vs_ecdsa": 0.51,
+      "gas_ratio_vs_ecdsa": 4.29
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "is_pqc": true,
+      "is_hybrid": false,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 2592,
+      "signature_bytes": 4627,
+      "tx_payload_overhead_bytes": 7329,
+      "block_signature_bytes": 138810,
+      "mean_keygen_us": 203.89,
+      "mean_sign_us": 7196.24,
+      "mean_verify_us": 163.47,
+      "verify_only_tps_single_core": 6117.2,
+      "estimated_evm_calldata_gas": 138264,
+      "wall_time_s": 0.2273,
+      "block_hash_sha3_256": "1a89cc84af724b5160c8ff1375faece1f45e2ccd170ca14c350946776e3d3ce4",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 65.17,
+      "verify_latency_ratio_vs_ecdsa": 0.8,
+      "gas_ratio_vs_ecdsa": 5.54
+    },
+    {
+      "algorithm": "Hybrid-Ed25519-MLDSA65",
+      "is_pqc": true,
+      "is_hybrid": true,
+      "tx_count": 30,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 1984,
+      "signature_bytes": 3373,
+      "tx_payload_overhead_bytes": 5467,
+      "block_signature_bytes": 101190,
+      "mean_keygen_us": 173.14,
+      "mean_sign_us": 5173.4,
+      "mean_verify_us": 185.0,
+      "verify_only_tps_single_core": 5405.5,
+      "estimated_evm_calldata_gas": 108472,
+      "wall_time_s": 0.1665,
+      "block_hash_sha3_256": "017d7d1e0fb98c71eff5b94ce53c194621e7ba3019ae66fd0a0bbd300523b6b3",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 47.51,
+      "verify_latency_ratio_vs_ecdsa": 0.91,
+      "gas_ratio_vs_ecdsa": 4.35
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "is_pqc": true,
+      "is_hybrid": false,
+      "tx_count": 8,
+      "all_signatures_verified": true,
+      "pub_key_bytes": 32,
+      "signature_bytes": 17088,
+      "tx_payload_overhead_bytes": 17230,
+      "block_signature_bytes": 136704,
+      "mean_keygen_us": 478.33,
+      "mean_sign_us": 7187.28,
+      "mean_verify_us": 439.73,
+      "verify_only_tps_single_core": 2274.1,
+      "estimated_evm_calldata_gas": 296680,
+      "wall_time_s": 0.065,
+      "block_hash_sha3_256": "249e86c7e6c644c8d9e6a9c8ef0c8764525e816fcdc05b35c2754b1b489b3b9b",
+      "gas_note": "Analytical EVM calldata estimate (21,000 + 16*bytes); excludes custom verifier precompile cost.",
+      "sig_size_ratio_vs_ecdsa": 240.68,
+      "verify_latency_ratio_vs_ecdsa": 2.16,
+      "gas_ratio_vs_ecdsa": 11.9
+    }
+  ],
+  "migration_policy_epochs": {
+    "legacy_classical": {
+      "accepted": 6,
+      "rejected": 0,
+      "outcomes": [
+        {
+          "tx_id": "TX-01",
+          "algorithm": "RSA-2048",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        },
+        {
+          "tx_id": "TX-02",
+          "algorithm": "ECDSA-secp256k1",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        },
+        {
+          "tx_id": "TX-03",
+          "algorithm": "Ed25519",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        },
+        {
+          "tx_id": "TX-04",
+          "algorithm": "Hybrid-Ed25519-MLDSA65",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        },
+        {
+          "tx_id": "TX-05",
+          "algorithm": "ML-DSA-65",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        },
+        {
+          "tx_id": "TX-06",
+          "algorithm": "SLH-DSA-SHA2-128f",
+          "allowed": true,
+          "decision": "ALLOWED_LEGACY"
+        }
+      ]
+    },
+    "hybrid_transition": {
+      "accepted": 5,
+      "rejected": 1,
+      "outcomes": [
+        {
+          "tx_id": "TX-01",
+          "algorithm": "RSA-2048",
+          "allowed": false,
+          "decision": "REJECTED_POLICY_DEPRECATED"
+        },
+        {
+          "tx_id": "TX-02",
+          "algorithm": "ECDSA-secp256k1",
+          "allowed": true,
+          "decision": "ALLOWED_TRANSITION_WARNING"
+        },
+        {
+          "tx_id": "TX-03",
+          "algorithm": "Ed25519",
+          "allowed": true,
+          "decision": "ALLOWED_TRANSITION_WARNING"
+        },
+        {
+          "tx_id": "TX-04",
+          "algorithm": "Hybrid-Ed25519-MLDSA65",
+          "allowed": true,
+          "decision": "ALLOWED_QUANTUM_RESILIENT"
+        },
+        {
+          "tx_id": "TX-05",
+          "algorithm": "ML-DSA-65",
+          "allowed": true,
+          "decision": "ALLOWED_QUANTUM_RESILIENT"
+        },
+        {
+          "tx_id": "TX-06",
+          "algorithm": "SLH-DSA-SHA2-128f",
+          "allowed": true,
+          "decision": "ALLOWED_QUANTUM_RESILIENT"
+        }
+      ]
+    },
+    "pqc_only": {
+      "accepted": 3,
+      "rejected": 3,
+      "outcomes": [
+        {
+          "tx_id": "TX-01",
+          "algorithm": "RSA-2048",
+          "allowed": false,
+          "decision": "REJECTED_CLASSICAL_NOT_PQC"
+        },
+        {
+          "tx_id": "TX-02",
+          "algorithm": "ECDSA-secp256k1",
+          "allowed": false,
+          "decision": "REJECTED_CLASSICAL_NOT_PQC"
+        },
+        {
+          "tx_id": "TX-03",
+          "algorithm": "Ed25519",
+          "allowed": false,
+          "decision": "REJECTED_CLASSICAL_NOT_PQC"
+        },
+        {
+          "tx_id": "TX-04",
+          "algorithm": "Hybrid-Ed25519-MLDSA65",
+          "allowed": true,
+          "decision": "ALLOWED_PQC_ENFORCED"
+        },
+        {
+          "tx_id": "TX-05",
+          "algorithm": "ML-DSA-65",
+          "allowed": true,
+          "decision": "ALLOWED_PQC_ENFORCED"
+        },
+        {
+          "tx_id": "TX-06",
+          "algorithm": "SLH-DSA-SHA2-128f",
+          "allowed": true,
+          "decision": "ALLOWED_PQC_ENFORCED"
+        }
+      ]
+    }
+  },
+  "scientific_limitations": [
+    "Local experimental testbed does not execute consensus across distributed Byzantine nodes or real WAN latency.",
+    "EVM gas figures are analytical calldata estimates only; native PQC precompiles are not yet standardized in Ethereum mainnet.",
+    "Hybrid Ed25519 + ML-DSA-65 uses domain-separated logical-AND dual signing; protocol-level combiner proofs remain required for production.",
+    "PQC transaction signatures alone do not render an entire blockchain ecosystem quantum-safe."
+  ]
+}

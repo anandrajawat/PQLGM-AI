@@ -1,0 +1,23 @@
+{
+  "model_name": "lstm_anomaly",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/lstm_anomaly.pt",
+  "size_bytes": 47249,
+  "sha256": "7ccf6d4e860be23df94b708e1d99e99d11f3c414264cb781b6a9a3c09b59654a",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "LSTM",
+    "task": "temporal_anomaly_detection",
+    "precision": 1.0,
+    "recall": 0.99074,
+    "f1": 0.99535,
+    "roc_auc": 0.99973,
+    "pr_auc": 0.999,
+    "false_alarm_rate": 0.0,
+    "detection_latency_ms_per_1k": 58.002,
+    "train_time_s": 2.73
+  }
+}

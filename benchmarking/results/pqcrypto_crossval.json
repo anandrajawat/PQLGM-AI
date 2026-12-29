@@ -1,0 +1,129 @@
+{
+  "kem": [
+    {
+      "algorithm": "ML-KEM-512",
+      "backend": "pqcrypto (PQClean C)",
+      "iterations": 100,
+      "verified": true,
+      "pub_key_bytes": 800,
+      "priv_key_bytes": 1632,
+      "ciphertext_bytes": 768,
+      "shared_secret_bytes": 32,
+      "keygen_mean_us": 21.455,
+      "encap_mean_us": 27.545,
+      "decap_mean_us": 33.981
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "backend": "pqcrypto (PQClean C)",
+      "iterations": 100,
+      "verified": true,
+      "pub_key_bytes": 1184,
+      "priv_key_bytes": 2400,
+      "ciphertext_bytes": 1088,
+      "shared_secret_bytes": 32,
+      "keygen_mean_us": 33.655,
+      "encap_mean_us": 41.546,
+      "decap_mean_us": 49.994
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "backend": "pqcrypto (PQClean C)",
+      "iterations": 100,
+      "verified": true,
+      "pub_key_bytes": 1568,
+      "priv_key_bytes": 3168,
+      "ciphertext_bytes": 1568,
+      "shared_secret_bytes": 32,
+      "keygen_mean_us": 48.238,
+      "encap_mean_us": 57.55,
+      "decap_mean_us": 67.939
+    }
+  ],
+  "sign": [
+    {
+      "algorithm": "ML-DSA-44",
+      "backend": "pqcrypto (PQClean C)",
+      "is_pqc": true,
+      "pub_key_bytes": 1312,
+      "priv_key_bytes": 2560,
+      "signature_bytes": 2420,
+      "verified": true,
+      "keygen_us": 91.375,
+      "sign_us": 3538.458,
+      "verify_us": 66.292,
+      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "backend": "pqcrypto (PQClean C)",
+      "is_pqc": true,
+      "pub_key_bytes": 1952,
+      "priv_key_bytes": 4032,
+      "signature_bytes": 3309,
+      "verified": true,
+      "keygen_us": 135.625,
+      "sign_us": 4874.0,
+      "verify_us": 111.583,
+      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "backend": "pqcrypto (PQClean C)",
+      "is_pqc": true,
+      "pub_key_bytes": 2592,
+      "priv_key_bytes": 4896,
+      "signature_bytes": 4627,
+      "verified": true,
+      "keygen_us": 189.5,
+      "sign_us": 6972.75,
+      "verify_us": 161.916,
+      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "backend": "pqcrypto (PQClean C)",
+      "is_pqc": true,
+      "pub_key_bytes": 32,
+      "priv_key_bytes": 64,
+      "signature_bytes": 17088,
+      "verified": true,
+      "keygen_us": 321.0,
+      "sign_us": 6641.875,
+      "verify_us": 388.125,
+      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "backend": "pqcrypto (PQClean C)",
+      "is_pqc": true,
+      "pub_key_bytes": 32,
+      "priv_key_bytes": 64,
+      "signature_bytes": 17088,
+      "verified": true,
+      "keygen_us": 841.125,
+      "sign_us": 18936.75,
+      "verify_us": 1190.459,
+      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+    }
+  ],
+  "hybrid_sig_demo": {
+    "mode": "composite_domain_separated_dual_signature",
+    "classical_component": "Ed25519",
+    "pqc_component": "ML-DSA-65",
+    "verified": true,
+    "combined_pub_key_bytes": 1984,
+    "combined_signature_bytes": 3373,
+    "total_keygen_us": 808.75,
+    "total_sign_us": 4989.333,
+    "total_verify_us": 182.166,
+    "protocol_compatibility_note": "Composite signatures increase payload sizes and require verifiers to enforce BOTH checks (logical AND) with domain separation. Merely attaching two algorithms without binding the message context does not automatically guarantee hybrid security."
+  },
+  "hybrid_kem_aead_demo": {
+    "scheme": "ML-KEM-768 + AES-256-GCM",
+    "verified": true,
+    "kem_ciphertext_bytes": 1088,
+    "aead_ciphertext_bytes": 480,
+    "total_roundtrip_us": 147.333
+  }
+}

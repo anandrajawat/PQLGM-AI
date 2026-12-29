@@ -1,0 +1,30 @@
+{
+  "model_name": "logistic_regression_vuln",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/logistic_regression_vuln.joblib",
+  "size_bytes": 1447,
+  "sha256": "cb7938fe22985a65e25e7456e8d3967b8560410ccb0ea67a4613571ed97e40c2",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "Logistic Regression",
+    "task": "vulnerability_classification_4class",
+    "accuracy": 0.79195,
+    "macro_precision": 0.64441,
+    "macro_recall": 0.74873,
+    "macro_f1": 0.67191,
+    "weighted_f1": 0.79627,
+    "roc_auc_ovr_macro": 0.94323,
+    "pr_auc_macro": 0.71699,
+    "macro_fpr": 0.07079,
+    "macro_fnr": 0.25127,
+    "brier_score": 0.07025,
+    "ece": 0.00951,
+    "inference_latency_ms_per_1k": 0.068,
+    "peak_train_mem_mb": 8.1,
+    "train_time_s": 3.15,
+    "train_rows_used": 174924
+  }
+}

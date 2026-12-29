@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "total_csv_rows": 250000,
+  "errors": [],
+  "checks": {
+    "classical_crypto.csv": {
+      "rows": 50000,
+      "expected_rows": 50000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "pqc_benchmarks.csv": {
+      "rows": 40000,
+      "expected_rows": 40000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "quantum_threats.csv": {
+      "rows": 45000,
+      "expected_rows": 45000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "blockchain_events.csv": {
+      "rows": 45000,
+      "expected_rows": 45000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "ai_security_events.csv": {
+      "rows": 35000,
+      "expected_rows": 35000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "legal_compliance.csv": {
+      "rows": 35000,
+      "expected_rows": 35000,
+      "count_ok": true,
+      "duplicates": 0,
+      "null_cells": 0,
+      "provenance_complete": true,
+      "secret_pattern_found": false,
+      "sha256_verified": true
+    },
+    "integrated_pqctid.parquet": {
+      "rows": 250000,
+      "columns": 33,
+      "duplicates": 0,
+      "null_cells": 0,
+      "observed_quantum_attacks": 0,
+      "vulnerability_classes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "quantum_exposure_classes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "anomaly_classes": [
+        0,
+        1
+      ],
+      "unique_system_ids": 6500,
+      "sha256_verified": true,
+      "class_balance": {
+        "vulnerability": {
+          "0": 133079,
+          "1": 68071,
+          "2": 44108,
+          "3": 4742
+        },
+        "quantum_exposure": {
+          "0": 36790,
+          "1": 155250,
+          "2": 23043,
+          "3": 34917
+        },
+        "anomaly": {
+          "0": 224973,
+          "1": 25027
+        }
+      }
+    }
+  }
+}

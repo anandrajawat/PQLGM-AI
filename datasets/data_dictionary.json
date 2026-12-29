@@ -1,0 +1,236 @@
+{
+  "dataset_name": "Post-Quantum Cryptographic Threat Intelligence Dataset (PQCTID)",
+  "version": "1.0.0",
+  "total_records": 250000,
+  "master_seed": 20261229,
+  "scientific_note": "Cryptographic byte sizes and latency distributions are anchored to actual OpenSSL 4.1.0 measurements on Apple M2; deployment metadata, temporal event sequences, and legal assessment statuses are synthetically generated with explicit provenance columns.",
+  "tables": {
+    "classical_crypto.csv": {
+      "rows": 50000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "algorithm": "str",
+        "family": "str",
+        "category": "str",
+        "environment": "str",
+        "protocol": "str",
+        "pub_key_bytes": "int32",
+        "priv_key_bytes": "int32",
+        "ciphertext_bytes": "int32",
+        "signature_bytes": "int32",
+        "classical_security_bits": "int32",
+        "quantum_security_bits_theory": "int32",
+        "keygen_latency_us": "float64",
+        "primary_op_latency_us": "float64",
+        "secondary_op_latency_us": "float64",
+        "memory_kb": "int32",
+        "throughput_ops_s": "float64",
+        "key_lifetime_days": "int64",
+        "key_age_ratio": "float64",
+        "hsm_backed": "int64",
+        "fips_mode": "int64",
+        "data_lifetime_years": "float64",
+        "threat_model": "str",
+        "vulnerability_class": "str",
+        "implementation_version": "str",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "measured_openssl_resampled_with_synthetic_deployment"
+      ]
+    },
+    "pqc_benchmarks.csv": {
+      "rows": 40000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "algorithm": "str",
+        "family": "str",
+        "category": "str",
+        "environment": "str",
+        "is_hybrid": "bool",
+        "nist_pqc_level": "int32",
+        "keygen_time_us": "float64",
+        "encap_time_us": "float64",
+        "decap_time_us": "float64",
+        "sign_time_us": "float64",
+        "verify_time_us": "float64",
+        "pub_key_bytes": "int32",
+        "priv_key_bytes": "int32",
+        "ciphertext_bytes": "int32",
+        "signature_bytes": "int32",
+        "memory_kb": "int32",
+        "cpu_utilization_pct": "float64",
+        "throughput_ops_s": "float64",
+        "implementation_version": "str",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "measured_openssl_resampled_with_jitter"
+      ]
+    },
+    "quantum_threats.csv": {
+      "rows": 45000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "algorithm": "str",
+        "family": "str",
+        "is_pqc": "bool",
+        "classical_security_bits": "int32",
+        "quantum_security_bits_theory": "int32",
+        "threat_model": "str",
+        "data_protection_lifetime_years": "float64",
+        "migration_time_years": "float64",
+        "assumed_crqc_horizon_years": "float64",
+        "mosca_margin_years": "float64",
+        "is_public_facing": "int64",
+        "stores_long_term_secrets": "int64",
+        "migration_status": "str",
+        "hndl_exposure_score": "float64",
+        "quantum_exposure_class": "str",
+        "migration_urgency_tier": "int64",
+        "recommended_replacement": "str",
+        "observed_real_world_quantum_attack": "bool",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "deterministic_mosca_shor_grover_model"
+      ]
+    },
+    "blockchain_events.csv": {
+      "rows": 45000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "sequence_id": "str",
+        "step_index": "int64",
+        "timestamp": "str",
+        "algorithm": "str",
+        "event_type": "str",
+        "signature_bytes": "int32",
+        "verify_latency_ms": "float64",
+        "estimated_gas_used": "int32",
+        "sig_failure_rate": "float64",
+        "auth_failure_count": "int64",
+        "event_frequency_per_min": "float64",
+        "is_anomaly": "int64",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "synthetic_blockchain_temporal_scenario"
+      ]
+    },
+    "ai_security_events.csv": {
+      "rows": 35000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "sequence_id": "str",
+        "step_index": "int64",
+        "timestamp": "str",
+        "algorithm": "str",
+        "event_type": "str",
+        "adversarial_indicator_score": "float64",
+        "integrity_drift_score": "float64",
+        "auth_failure_count": "int64",
+        "event_frequency_per_min": "float64",
+        "model_signed": "int64",
+        "is_anomaly": "int64",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "synthetic_ai_security_temporal_scenario"
+      ]
+    },
+    "legal_compliance.csv": {
+      "rows": 35000,
+      "columns": {
+        "record_id": "str",
+        "system_id": "str",
+        "provision_id": "str",
+        "regulatory_framework": "str",
+        "jurisdiction": "str",
+        "applicable_provision": "str",
+        "compliance_requirement": "str",
+        "cryptographic_control": "str",
+        "security_obligation": "str",
+        "data_protection_category": "str",
+        "audit_evidence": "str",
+        "risk_classification": "str",
+        "compliance_status": "str",
+        "source_url": "str",
+        "effective_date": "str",
+        "review_status": "str",
+        "provenance": "str",
+        "is_synthetic": "bool",
+        "source_ref": "str",
+        "generation_seed": "int64"
+      },
+      "provenance_values": [
+        "authoritative_provision_with_synthetic_assessment"
+      ]
+    }
+  },
+  "integrated_parquet": {
+    "rows": 250000,
+    "columns": {
+      "record_id": "str",
+      "domain": "str",
+      "system_id": "str",
+      "algorithm": "str",
+      "algorithm_family": "str",
+      "classical_security_bits": "int64",
+      "quantum_security_bits_theory": "int64",
+      "is_pqc": "int64",
+      "nist_pqc_level": "int64",
+      "pub_key_bytes": "int64",
+      "signature_or_ct_bytes": "int64",
+      "op_latency_us": "float64",
+      "data_lifetime_years": "float64",
+      "migration_time_years": "float64",
+      "crqc_horizon_years": "float64",
+      "key_age_ratio": "float64",
+      "hsm_backed": "int64",
+      "is_public_facing": "int64",
+      "migration_status": "str",
+      "is_anomaly": "int64",
+      "sig_failure_rate": "float64",
+      "auth_failure_count": "int64",
+      "event_frequency_per_min": "float64",
+      "adversarial_score": "float64",
+      "integrity_drift": "float64",
+      "risk_score": "float64",
+      "target_vulnerability_class": "int32",
+      "target_quantum_exposure": "int32",
+      "target_migration_priority": "float64",
+      "target_compliance_control": "int32",
+      "provenance": "str",
+      "is_synthetic": "bool",
+      "observed_quantum_attack": "bool"
+    },
+    "target_columns": {
+      "target_vulnerability_class": "0=Low, 1=Medium, 2=High, 3=Critical",
+      "is_anomaly": "0=Normal, 1=Anomalous security event",
+      "target_quantum_exposure": "0=Minimal, 1=Low, 2=High, 3=Critical (theoretical)",
+      "target_migration_priority": "Continuous priority score [0, 100]",
+      "target_compliance_control": "Index into legal_intelligence/knowledge_base/provisions.json"
+    }
+  }
+}

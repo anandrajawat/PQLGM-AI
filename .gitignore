@@ -1,0 +1,53 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets.toml
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Removed Node / Frontend safety ignores
+node_modules/
+frontend/
+dist/
+
+# Large full datasets (sample/ stays tracked)
+datasets/*.csv
+datasets/*.parquet
+!datasets/sample/
+!datasets/sample/*
+
+# Large duplicate / bulky checkpoints (compact inference models in models/ stay tracked!)
+ai_models/artifacts/*.joblib
+ai_models/artifacts/*.pt
+qacin_architecture/artifacts/*.pt
+models/random_forest_vuln.joblib
+
+# Compiled platform-specific binaries
+cryptographic_engine/openssl_bench
+
+# Local DB / MLflow / experiment caches
+*.db
+*.sqlite
+mlruns/
+mlartifacts/

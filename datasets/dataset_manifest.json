@@ -1,0 +1,66 @@
+{
+  "dataset_name": "Post-Quantum Cryptographic Threat Intelligence Dataset (PQCTID)",
+  "version": "1.0.0",
+  "master_seed": 20261229,
+  "total_records": 250000,
+  "duplicates_removed": 0,
+  "observed_quantum_attacks_count": 0,
+  "domain_counts": {
+    "classical_crypto": 50000,
+    "quantum_threats": 45000,
+    "blockchain_events": 45000,
+    "pqc_benchmarks": 40000,
+    "ai_security_events": 35000,
+    "legal_compliance": 35000
+  },
+  "vulnerability_class_counts": {
+    "0": 133079,
+    "1": 68071,
+    "2": 44108,
+    "3": 4742
+  },
+  "quantum_exposure_counts": {
+    "0": 36790,
+    "1": 155250,
+    "2": 23043,
+    "3": 34917
+  },
+  "anomaly_counts": {
+    "0": 224973,
+    "1": 25027
+  },
+  "files": {
+    "classical_crypto.csv": {
+      "size_bytes": 16116344,
+      "sha256": "0903ba33935ea93c4fc07a6297fc156c7bc33bd18447a7351d7c924400a67459"
+    },
+    "pqc_benchmarks.csv": {
+      "size_bytes": 11182191,
+      "sha256": "ff1b11fe07aa5659e32f750fa2749c276041a7eba2a6a885fe38152b3fa515c9"
+    },
+    "quantum_threats.csv": {
+      "size_bytes": 12990477,
+      "sha256": "b2e19719c25e41ff2fb447a67c3300b246cdc1c9fd3d2d46aad648eb3ff03da0"
+    },
+    "blockchain_events.csv": {
+      "size_bytes": 11544969,
+      "sha256": "d976ab95689e6850ac569c629c6b697bb52e388b580a734b57466846968b15fb"
+    },
+    "ai_security_events.csv": {
+      "size_bytes": 7279340,
+      "sha256": "9723ad9c4ef671c68d5d1a3986da9c37b16e0b95652bdc58881bb82e1dd4a29e"
+    },
+    "legal_compliance.csv": {
+      "size_bytes": 26180014,
+      "sha256": "165bad4bf8c356ba065325fa04f56c077ad465f617c1465d81e563351c94c56e"
+    },
+    "integrated_pqctid.parquet": {
+      "size_bytes": 14983581,
+      "sha256": "815678f432d7a51d6f4ce868e0bb01263aad9e5bd4cc91e8fddeb545e5316ee9"
+    },
+    "data_dictionary.json": {
+      "size_bytes": 7806,
+      "sha256": "33686dbfb328962fae22544e48c0afc8e6b11156713cea776a27bb8f05af7ba1"
+    }
+  }
+}

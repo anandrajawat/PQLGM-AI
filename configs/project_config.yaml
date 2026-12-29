@@ -1,0 +1,87 @@
+project:
+  name: "Post-Quantum Legal Governance of AI-Driven Blockchain Ecosystems"
+  short_name: "PQLGM-AI"
+  version: "1.0.0"
+  dataset_name: "Post-Quantum Cryptographic Threat Intelligence Dataset (PQCTID)"
+  dataset_version: "1.0.0"
+
+reproducibility:
+  master_seed: 20261229
+  numpy_seed: 42
+  torch_seed: 42
+  split_seed: 1337
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  multi_run_seeds: [42, 1337, 2025]
+
+dataset:
+  target_total: 250000
+  min_total: 200000
+  max_total: 300000
+  counts:
+    classical_crypto: 50000
+    pqc_benchmarks: 40000
+    quantum_threats: 45000
+    blockchain_events: 45000
+    ai_security_events: 35000
+    legal_compliance: 35000
+  files:
+    classical_crypto: "datasets/classical_crypto.csv"
+    pqc_benchmarks: "datasets/pqc_benchmarks.csv"
+    quantum_threats: "datasets/quantum_threats.csv"
+    blockchain_events: "datasets/blockchain_events.csv"
+    ai_security_events: "datasets/ai_security_events.csv"
+    legal_compliance: "datasets/legal_compliance.csv"
+    integrated: "datasets/integrated_pqctid.parquet"
+    data_dictionary: "datasets/data_dictionary.json"
+    manifest: "datasets/dataset_manifest.json"
+
+benchmarking:
+  openssl_path: "/opt/homebrew/opt/openssl/bin/openssl"
+  openssl_include: "/opt/homebrew/opt/openssl/include"
+  openssl_lib: "/opt/homebrew/opt/openssl/lib"
+  warmup_iterations: 5
+  default_iterations:
+    rsa: 30
+    ec: 150
+    ed25519: 300
+    symmetric: 200
+    hash: 200
+    ml_kem: 200
+    ml_dsa: 150
+    slh_dsa_fast: 15
+    slh_dsa_small: 5
+  message_size_bytes: 1024
+  symmetric_payload_bytes: 16384
+  hash_payload_bytes: 16384
+
+modeling:
+  tabular_sample_cap_svm: 15000
+  sequence_length: 10
+  batch_size: 256
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  device: "auto" # prefers mps/cuda/cpu
+
+governance:
+  dimensions:
+    - "cryptographic_governance"
+    - "ai_governance"
+    - "blockchain_governance"
+    - "legal_governance"
+
+legal_rag:
+  backend: "faiss_tfidf" # supports 'qdrant' when Qdrant server is reachable
+  qdrant_url: "http://localhost:6333"
+  qdrant_collection: "pqlgm_legal_provisions"
+  top_k_default: 5
+
+scientific_integrity:
+  forbid_fabricated_metrics: true
+  forbid_hardcoded_accuracies: true
+  distinguish_theoretical_vs_observed: true
+  require_record_provenance: true
+  never_store_private_keys: true

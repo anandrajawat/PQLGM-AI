@@ -1,0 +1,30 @@
+{
+  "model_name": "random_forest_vuln",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/random_forest_vuln.joblib",
+  "size_bytes": 43342073,
+  "sha256": "e92a5dca7489937ab7671d0f29ac71fa5d72e8cf6e2505fe5006c7cfa569dbec",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "Random Forest",
+    "task": "vulnerability_classification_4class",
+    "accuracy": 0.81091,
+    "macro_precision": 0.68293,
+    "macro_recall": 0.73064,
+    "macro_f1": 0.70164,
+    "weighted_f1": 0.81178,
+    "roc_auc_ovr_macro": 0.94976,
+    "pr_auc_macro": 0.74001,
+    "macro_fpr": 0.06685,
+    "macro_fnr": 0.26936,
+    "brier_score": 0.06478,
+    "ece": 0.0387,
+    "inference_latency_ms_per_1k": 4.329,
+    "peak_train_mem_mb": 18.39,
+    "train_time_s": 4.38,
+    "train_rows_used": 60000
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model_name": "lightgbm_vuln",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/lightgbm_vuln.joblib",
+  "size_bytes": 3612932,
+  "sha256": "c47e395c9a1278f1f103249652e0206ca2cea8c7d5f9bfc1aab3be81679a1aec",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "LightGBM",
+    "task": "vulnerability_classification_4class",
+    "accuracy": 0.80807,
+    "macro_precision": 0.67062,
+    "macro_recall": 0.75825,
+    "macro_f1": 0.69728,
+    "weighted_f1": 0.81157,
+    "roc_auc_ovr_macro": 0.95002,
+    "pr_auc_macro": 0.74961,
+    "macro_fpr": 0.06561,
+    "macro_fnr": 0.24175,
+    "brier_score": 0.06499,
+    "ece": 0.01138,
+    "inference_latency_ms_per_1k": 24.091,
+    "peak_train_mem_mb": 14.41,
+    "train_time_s": 5.34,
+    "train_rows_used": 174924
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model_name": "autoencoder_anomaly",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/autoencoder_anomaly.pt",
+  "size_bytes": 25333,
+  "sha256": "f337ed2107ec1fdbea50ff571d5a83f99fd2a71a33fea962156e298a4678a0fa",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "Autoencoder",
+    "task": "temporal_anomaly_detection",
+    "threshold_mse_p95": 0.31348,
+    "precision": 0.81224,
+    "recall": 0.9213,
+    "f1": 0.86334,
+    "roc_auc": 0.98566,
+    "pr_auc": 0.93469,
+    "false_alarm_rate": 0.04694,
+    "detection_latency_ms_per_1k": 86.463,
+    "train_time_s": 1.68
+  }
+}

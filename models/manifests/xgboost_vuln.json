@@ -1,0 +1,30 @@
+{
+  "model_name": "xgboost_vuln",
+  "model_version": "1.0.0",
+  "training_date": "2026-12-29",
+  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
+  "artifact_path": "models/xgboost_vuln.joblib",
+  "size_bytes": 3138328,
+  "sha256": "2d65fb6dd4f2fca371a9f79e207f5786e96edc0f32c4374006ba3cbbb64829a5",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "evaluation_metrics": {
+    "model": "XGBoost",
+    "task": "vulnerability_classification_4class",
+    "accuracy": 0.8298,
+    "macro_precision": 0.76222,
+    "macro_recall": 0.68926,
+    "macro_f1": 0.71645,
+    "weighted_f1": 0.82763,
+    "roc_auc_ovr_macro": 0.9559,
+    "pr_auc_macro": 0.77065,
+    "macro_fpr": 0.06258,
+    "macro_fnr": 0.31074,
+    "brier_score": 0.05871,
+    "ece": 0.0058,
+    "inference_latency_ms_per_1k": 5.21,
+    "peak_train_mem_mb": 0.67,
+    "train_time_s": 8.04,
+    "train_rows_used": 174924
+  }
+}
