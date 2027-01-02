@@ -69,10 +69,12 @@ class PretrainedModelHub:
                 num_compliance_classes=cfg["num_compliance_classes"],
                 embed_dim=cfg["embed_dim"],
                 num_heads=cfg["num_heads"],
+                dropout=cfg.get("dropout", 0.15),
                 use_crypto=cfg["use_crypto"],
                 use_temporal=cfg["use_temporal"],
                 use_quantum=cfg["use_quantum"],
-                use_attention=cfg["use_attention"],
+                use_attention=cfg.get("use_attention", False),
+                fusion_mode=cfg.get("fusion_mode", "attention" if cfg.get("use_attention", True) else "concat"),
             )
             model.load_state_dict(ckpt["state_dict"])
             model.eval()

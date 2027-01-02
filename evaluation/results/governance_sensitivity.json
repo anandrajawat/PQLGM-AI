@@ -1,0 +1,115 @@
+{
+  "framework_version": "2.0.0",
+  "n_weight_draws": 2000,
+  "weight_distribution": "Uniform [0.15, 0.35] per dimension, normalized to sum=1",
+  "note": "Archetypes are illustrative hypothetical configurations, NOT empirical organizational validation.",
+  "archetype_results": [
+    {
+      "archetype": "Legacy Baseline (RSA-2048 / ECDSA)",
+      "dimension_scores": {
+        "cryptographic": 30.0,
+        "ai": 45.0,
+        "blockchain": 30.0,
+        "legal": 55.0
+      },
+      "equal_weight_score": 40.0,
+      "uncapped_maturity": "Level 1 - High Exposure / Ad-hoc",
+      "capped_maturity": "Level 1 - High Exposure / Ad-hoc",
+      "cap_reasons": [
+        "Missing mandatory DPIA control (GDPR Art. 35 analog) -> capped at Level 3",
+        "Missing 6-hour incident-response workflow (CERT-In 2022) -> capped at Level 3",
+        "Missing key-compromise response plan -> capped at Level 3",
+        "Missing PQC model-integrity signing control -> capped at Level 3",
+        "No PQC or hybrid transaction signature deployed -> capped at Level 2",
+        "Cryptographic agility not supported -> capped at Level 3"
+      ],
+      "sha3_256_commitment_prefix": "e88a9259af9c3212",
+      "monte_carlo_score_mean": 39.99,
+      "monte_carlo_score_std": 1.24,
+      "monte_carlo_score_p05": 37.94,
+      "monte_carlo_score_p95": 42.09,
+      "prob_level_4_uncapped": 0.0,
+      "prob_level_3_uncapped": 0.0,
+      "prob_level_4_capped": 0.0,
+      "prob_level_4_thr_80_uncapped": 0.0,
+      "prob_level_4_thr_90_uncapped": 0.0
+    },
+    {
+      "archetype": "Hybrid Transition (X25519MLKEM768 + ML-DSA-65)",
+      "dimension_scores": {
+        "cryptographic": 98.0,
+        "ai": 85.0,
+        "blockchain": 80.0,
+        "legal": 75.0
+      },
+      "equal_weight_score": 84.5,
+      "uncapped_maturity": "Level 3 - Transitioning / Managed",
+      "capped_maturity": "Level 3 - Transitioning / Managed",
+      "cap_reasons": [
+        "Missing mandatory DPIA control (GDPR Art. 35 analog) -> capped at Level 3",
+        "Missing key-compromise response plan -> capped at Level 3",
+        "Missing PQC model-integrity signing control -> capped at Level 3"
+      ],
+      "sha3_256_commitment_prefix": "1ecef217ce88bbaf",
+      "monte_carlo_score_mean": 84.5,
+      "monte_carlo_score_std": 0.99,
+      "monte_carlo_score_p05": 82.89,
+      "monte_carlo_score_p95": 86.17,
+      "prob_level_4_uncapped": 0.3105,
+      "prob_level_3_uncapped": 0.6895,
+      "prob_level_4_capped": 0.0,
+      "prob_level_4_thr_80_uncapped": 1.0,
+      "prob_level_4_thr_90_uncapped": 0.0
+    },
+    {
+      "archetype": "Hybrid Transition (X25519MLKEM768 + Hybrid Ed25519+ML-DSA-65)",
+      "dimension_scores": {
+        "cryptographic": 98.0,
+        "ai": 85.0,
+        "blockchain": 80.0,
+        "legal": 75.0
+      },
+      "equal_weight_score": 84.5,
+      "uncapped_maturity": "Level 3 - Transitioning / Managed",
+      "capped_maturity": "Level 3 - Transitioning / Managed",
+      "cap_reasons": [
+        "Missing mandatory DPIA control (GDPR Art. 35 analog) -> capped at Level 3",
+        "Missing key-compromise response plan -> capped at Level 3",
+        "Missing PQC model-integrity signing control -> capped at Level 3"
+      ],
+      "sha3_256_commitment_prefix": "047a8ce20fc04cd7",
+      "monte_carlo_score_mean": 84.5,
+      "monte_carlo_score_std": 0.99,
+      "monte_carlo_score_p05": 82.89,
+      "monte_carlo_score_p95": 86.17,
+      "prob_level_4_uncapped": 0.3105,
+      "prob_level_3_uncapped": 0.6895,
+      "prob_level_4_capped": 0.0,
+      "prob_level_4_thr_80_uncapped": 1.0,
+      "prob_level_4_thr_90_uncapped": 0.0
+    },
+    {
+      "archetype": "Target PQC-Governed (ML-KEM-768 + ML-DSA-65)",
+      "dimension_scores": {
+        "cryptographic": 100.0,
+        "ai": 100.0,
+        "blockchain": 100.0,
+        "legal": 100.0
+      },
+      "equal_weight_score": 100.0,
+      "uncapped_maturity": "Level 4 - Quantum-Resilient Governed",
+      "capped_maturity": "Level 4 - Quantum-Resilient Governed",
+      "cap_reasons": [],
+      "sha3_256_commitment_prefix": "a450e9b67b5b0bfd",
+      "monte_carlo_score_mean": 100.0,
+      "monte_carlo_score_std": 0.0,
+      "monte_carlo_score_p05": 100.0,
+      "monte_carlo_score_p95": 100.0,
+      "prob_level_4_uncapped": 1.0,
+      "prob_level_3_uncapped": 0.0,
+      "prob_level_4_capped": 1.0,
+      "prob_level_4_thr_80_uncapped": 1.0,
+      "prob_level_4_thr_90_uncapped": 1.0
+    }
+  ]
+}

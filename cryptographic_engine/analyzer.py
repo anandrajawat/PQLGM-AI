@@ -1,8 +1,9 @@
-"""Cryptographic Algorithm Analyzer for PQLGM-AI.
+"""Cryptographic Algorithm Analyzer for PQLGM-AI (v2.0).
 
 Uses authoritative algorithm metadata from configs/crypto_catalog.json
-and real OpenSSL 4.1.0 benchmark measurements. Clearly separates
-standardized cryptographic facts from ML-based predictions.
+and real OpenSSL 4.1.0 benchmark measurements. Separates Shor-vulnerable,
+Grover-adjusted symmetric/hash, and NIST PQC security categories (1-5)
+without conflating incompatible numeric scales.
 """
 from __future__ import annotations
 
@@ -52,7 +53,6 @@ class CryptoAlgorithmAnalyzer:
         return out
 
     def analyze_algorithm(self, algorithm_name: str, data_lifetime_years: float = 10.0) -> Dict[str, Any]:
-        # Flexible lookup
         matched_key = None
         norm = algorithm_name.strip().lower()
         for k in self.catalog:
@@ -72,19 +72,34 @@ class CryptoAlgorithmAnalyzer:
             r for r in self.load_benchmarks().get("results", [])
             if r["algorithm"] == matched_key
         ]
-        # Deterministic rule-based classification (distinct from ML)
-        qbits = spec["quantum_security_bits_theory"]
-        if qbits == 0:
+
+        scale = spec.get("security_scale", "")
+        cat = spec.get("category", "")
+        if scale == "shor_vulnerable":
             quantum_status = "VULNERABLE_TO_SHOR_THEORETICAL"
-            hndl_risk = "HIGH" if data_lifetime_years >= 7 else ("MEDIUM" if data_lifetime_years >= 3 else "LOW")
-            urgency = "CRITICAL" if data_lifetime_years >= 10 else ("HIGH" if data_lifetime_years >= 5 else "MEDIUM")
-        elif qbits < 112:
-            quantum_status = "WEAKENED_BY_GROVER_THEORETICAL"
-            hndl_risk = "MEDIUM" if data_lifetime_years >= 10 else "LOW"
-            urgency = "MEDIUM" if qbits < 80 else "LOW"
+            if cat == "signature":
+                threat_type = "SIGNATURE_FORGERY_RISK (not HNDL)"
+                hndl_risk = "NOT_APPLICABLE"
+                urgency = "CRITICAL" if data_lifetime_years >= 10 else ("HIGH" if data_lifetime_years >= 5 else "MEDIUM")
+            else:
+                threat_type = "CONFIDENTIALITY_HNDL_RISK"
+                hndl_risk = "HIGH" if data_lifetime_years >= 7 else ("MEDIUM" if data_lifetime_years >= 3 else "LOW")
+                urgency = "CRITICAL" if data_lifetime_years >= 10 else ("HIGH" if data_lifetime_years >= 5 else "MEDIUM")
+        elif scale == "grover_quadratic":
+            g = int(spec.get("grover_security_bits") or 0)
+            threat_type = "SYMMETRIC_OR_HASH_GROVER"
+            if g < 112:
+                quantum_status = "WEAKENED_BY_GROVER_THEORETICAL"
+                hndl_risk = "NOT_APPLICABLE"
+                urgency = "MEDIUM" if g < 80 else "LOW"
+            else:
+                quantum_status = "QUANTUM_RESISTANT_GROVER_MARGIN"
+                hndl_risk = "NOT_APPLICABLE"
+                urgency = "MAINTAIN"
         else:
+            threat_type = f"NIST_PQC_CATEGORY_{spec.get('nist_pqc_level', 0)}"
             quantum_status = "QUANTUM_RESISTANT_ASSUMPTION"
-            hndl_risk = "MINIMAL"
+            hndl_risk = "MINIMAL" if cat != "signature" else "NOT_APPLICABLE"
             urgency = "MAINTAIN"
 
         return {
@@ -92,6 +107,10 @@ class CryptoAlgorithmAnalyzer:
             "decision_type": "DETERMINISTIC_CRYPTOGRAPHIC_RULE",
             "specification": spec,
             "assessment": {
+                "threat_type": threat_type,
+                "security_scale": scale,
+                "nist_pqc_category": spec.get("nist_pqc_level") if scale == "nist_pqc_category" else None,
+                "grover_residual_bits": spec.get("grover_security_bits") if scale == "grover_quadratic" else None,
                 "quantum_exposure_status": quantum_status,
                 "observed_real_world_quantum_attack": False,
                 "hndl_exposure_at_lifetime": hndl_risk,
@@ -99,16 +118,17 @@ class CryptoAlgorithmAnalyzer:
                 "migration_urgency": urgency,
                 "recommended_replacement": spec["recommended_replacement"],
                 "nist_ir8547_note": (
-                    "NIST IR 8547 (initial public draft) plans deprecation of vulnerable "
-                    "public-key algorithms by 2030 and disallowance by 2035."
+                    "NIST IR 8547 (final, October 2026) sets deprecation of quantum-vulnerable "
+                    "public-key algorithms after 2030 and disallowance after 2035."
                     if spec["deprecated_by_2030_nist_ir8547"]
-                    else "Not targeted for deprecation under NIST IR 8547 quantum-vulnerable asymmetric schedule."
+                    else "Not targeted for deprecation under NIST IR 8547 (October 2026) quantum-vulnerable asymmetric schedule."
                 ),
             },
             "measured_benchmarks": bench,
             "scientific_disclaimer": (
                 "Theoretical quantum resistance relies on hardness assumptions (e.g., Module-LWE/SIS "
-                "or hash security) and does not guarantee absence of future cryptanalytic breakthroughs."
+                "or hash security) and does not guarantee absence of future cryptanalytic breakthroughs. "
+                "NIST PQC security categories (1-5) are reported separately from Grover-adjusted symmetric bits."
             ),
         }
 
@@ -122,14 +142,13 @@ class CryptoAlgorithmAnalyzer:
                 continue
             spec = self.catalog.get(r["algorithm"], {})
             merged = dict(r)
-            merged.pop("keygen_samples_us", None)
-            merged.pop("encap_samples_us", None)
-            merged.pop("decap_samples_us", None)
-            merged.pop("sign_samples_us", None)
-            merged.pop("verify_samples_us", None)
-            merged.pop("hash_samples_us", None)
+            for k in list(merged.keys()):
+                if k.endswith("_samples_us"):
+                    merged.pop(k, None)
             merged["nist_pqc_level"] = spec.get("nist_pqc_level", 0)
-            merged["quantum_security_bits_theory"] = spec.get("quantum_security_bits_theory", 0)
+            merged["security_scale"] = spec.get("security_scale", "unknown")
+            merged["grover_security_bits"] = spec.get("grover_security_bits")
+            merged["quantum_security_bits_theory"] = spec.get("quantum_security_bits_theory")
             merged["threat_model"] = spec.get("threat_model", "Unknown")
             rows.append(merged)
         return {

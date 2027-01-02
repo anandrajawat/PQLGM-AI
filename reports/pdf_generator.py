@@ -34,7 +34,7 @@ def build_executive_pdf() -> bytes:
 
     story = []
     story.append(Paragraph("PQLGM-AI: Post-Quantum Cryptographic Intelligence & Governance Report", title_s))
-    story.append(Paragraph(f"Generated UTC: {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')} | Platform v1.0.0", note_s))
+    story.append(Paragraph(f"Generated UTC: {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')} | Platform v2.0.0", note_s))
     story.append(Spacer(1, 10))
     story.append(Paragraph(
         "This report consolidates experimentally measured OpenSSL 4.1.0 cryptographic benchmarks, "

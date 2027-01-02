@@ -1,39 +1,23 @@
 {
   "model_name": "qacin_full",
-  "model_version": "1.0.0",
-  "training_date": "2026-12-29",
-  "dataset_version": "PQCTID v1.0.0 (250,000 records, split seed=1337)",
-  "artifact_path": "models/qacin_full.pt",
-  "size_bytes": 913781,
-  "sha256": "f7cf351cbe6fd2389b2c6dba66d34cbedf27b2f8fcb4bdeb333d90d10b674a03",
-  "python_version": "3.14.7",
-  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
-  "evaluation_metrics": {
-    "multi_seed_summary": {
-      "seeds": [
-        42,
-        1337,
-        2025
-      ],
-      "vuln_accuracy_mean": 0.82664,
-      "vuln_accuracy_std": 0.00027,
-      "vuln_macro_f1_mean": 0.72405,
-      "vuln_macro_f1_std": 0.00021,
-      "anomaly_f1_mean": 0.99943,
-      "anomaly_f1_std": 0.00016
-    },
-    "head_a_vulnerability": {
-      "accuracy": 0.82659,
-      "macro_precision": 0.71685,
-      "macro_recall": 0.73587,
-      "macro_f1": 0.72429,
-      "weighted_f1": 0.82597,
-      "roc_auc_ovr_macro": 0.95598,
-      "pr_auc_macro": 0.77453,
-      "macro_fpr": 0.06249,
-      "macro_fnr": 0.26413,
-      "brier_score": 0.05943,
-      "ece": 0.00195
-    }
-  }
+  "architecture": "QACIN-Concat v2.0 (3-branch residual encoders + concatenation fusion + 6 heads)",
+  "version": "2.0.0",
+  "artifact_file": "models/qacin_full.pt",
+  "num_parameters": 146043,
+  "dead_lstm_parameters_removed": 39552,
+  "training_split": "Grouped by system_id (4,550 train / 975 val / 975 test; 174,924 / 37,432 / 37,644 rows; seed=1337)",
+  "loss_weights": "dampened_p0.4 (vuln) + Huber SmoothL1 (priority) + MSE (risk)",
+  "seeds_evaluated": [42, 1337, 2025, 7, 99],
+  "metrics_5seed_mean_std": {
+    "vuln_accuracy": "0.82667 ± 0.00089",
+    "vuln_macro_f1": "0.72502 ± 0.00106",
+    "vuln_ece_raw": "0.00352 ± 0.00036",
+    "vuln_ece_temp": "0.00326 ± 0.00024",
+    "critical_recall": "0.63117 ± 0.01534",
+    "critical_precision": "0.53336 ± 0.00714",
+    "critical_f1": "0.57802 ± 0.00481",
+    "ndcg_at_100": "0.92117 ± 0.01559",
+    "risk_r2": "0.89193 ± 0.00023"
+  },
+  "inference_only_note": "Dashboard loads this checkpoint read-only; zero retraining occurs on page refresh."
 }

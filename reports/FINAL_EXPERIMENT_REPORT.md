@@ -1,110 +1,106 @@
-# PQLGM-AI Final Experimental Report (EXP-01 through EXP-10)
+# PQLGM-AI & QACIN v2.0 — Final Research Improvement & Experiment Report
 
-**Environment:** Apple M2 (arm64, 16 GB RAM), macOS Darwin 27.3.0, Python 3.14.7, OpenSSL 4.1.0 (23 Oct 2026), `pqcrypto 1.0.0` (PQClean C), PyTorch 2.14.0 (MPS), XGBoost 3.4.1, LightGBM 4.7.0, SHAP 0.52.0.
+**Generated:** 2027-01-02  
+**Hardware:** Apple M2 (arm64, 8 cores, 16 GB RAM, MPS acceleration)  
+**Software:** Python 3.14.7 · OpenSSL 4.1.0 · `pqcrypto` 1.0.0 (PQClean C) · `cryptography` 50.0.2 · PyTorch 2.14.0 · XGBoost 3.4.1 · LightGBM 4.7.0 · CatBoost 1.2.10 · Optuna 5.0.0 · SHAP 0.52.0 · scikit-learn 1.9.1  
+**Dataset:** PQCTID v1.0.0 (250,000 synthetic records, 6,500 `system_id` entities, grouped split **4,550 train / 975 val / 975 test** → **174,924 / 37,432 / 37,644 rows**, zero overlap, seed `1337`).
 
----
-
-## EXP-01: Classical vs Post-Quantum Cryptographic Performance
-- **Hypothesis:** Lattice-based PQC schemes (ML-KEM, ML-DSA) offer competitive or superior CPU latency compared to RSA/ECC at the cost of larger key, ciphertext, and signature payloads; stateless hash-based SLH-DSA exhibits substantial signature-size and signing-latency overhead.
-- **Setup:** Native C OpenSSL 4.1.0 EVP benchmark harness (`cryptographic_engine/openssl_bench.c`), warmup iterations excluded, exact DER/raw byte lengths recorded, zero private keys stored.
-- **Key Measured Results (37/37 verified):**
-  - `RSA-2048` (KEM): pub `294 B`, ct `256 B`, keygen `37,994.2 µs`, encap `22.5 µs`, decap `734.8 µs`
-  - `ML-KEM-768` (FIPS 203): pub `1,184 B`, ct `1,088 B`, keygen `31.7 µs`, encap `20.9 µs`, decap `32.5 µs`
-  - `X25519MLKEM768` (Hybrid): pub `1,216 B`, ct `1,120 B`, keygen `60.6 µs`, encap `77.0 µs`, decap `61.5 µs`
-  - `ECDSA-secp256k1`: pub `65 B`, sig `70 B`, sign `193.3 µs`, verify `174.1 µs`
-  - `Ed25519`: pub `32 B`, sig `64 B`, sign `28.8 µs`, verify `79.5 µs`
-  - `ML-DSA-44` (FIPS 204): pub `1,312 B`, sig `2,420 B`, sign `252.6 µs`, verify `59.1 µs`
-  - `ML-DSA-65` (FIPS 204): pub `1,952 B`, sig `3,309 B`, sign `419.4 µs`, verify `91.3 µs`
-  - `ML-DSA-87` (FIPS 204): pub `2,592 B`, sig `4,627 B`, sign `612.1 µs`, verify `148.9 µs`
-  - `SLH-DSA-SHA2-128f` (FIPS 205): pub `32 B`, sig `17,088 B`, sign `3,985.6 µs`, verify `246.4 µs`
-  - `SLH-DSA-SHAKE-128f` (FIPS 205): pub `32 B`, sig `17,088 B`, sign `22,923.0 µs`, verify `1,385.8 µs` (SHA-2 hardware acceleration makes SHA2 variants ~5–6× faster on Apple M2).
-- **Artifact:** `benchmarking/results/openssl_benchmarks_summary.csv`, `benchmarking/results/pqcrypto_crossval.json`.
+> **Scientific Integrity Disclosure:** All PQCTID labels derive from a documented synthetic scoring formula plus `N(0, 0.08)` Gaussian noise (see `documentation/DATA_LEAKAGE_AUDIT.md`). Model results measure recovery of that formula under noise — **not** observed real-world cryptographic vulnerability discovery or mathematical proof of security.
 
 ---
 
-## EXP-02 & EXP-03: Vulnerability Classification — Baselines vs Proposed QACIN
-- **Split:** Strictly grouped by `system_id` (70% train / 15% val / 15% independent test, `seed=1337`, zero overlap).
-- **Results (Independent Held-Out Test Set):**
+## 1. Before vs After Headline Comparison (`QACIN v1.0` → `v2.0`)
 
-| Model | Accuracy | Macro F1 | ROC-AUC (OVR) | ECE (Calibration) |
-|---|---:|---:|---:|---:|
-| Logistic Regression | 0.7920 | 0.6719 | 0.9432 | 0.0095 |
-| Decision Tree | 0.7877 | 0.6581 | 0.9245 | 0.0428 |
-| Random Forest | 0.8109 | 0.7016 | 0.9498 | 0.0387 |
-| LightGBM | 0.8081 | 0.6973 | 0.9500 | 0.0114 |
-| SVM (LinearSVC+Cal.) | 0.7995 | 0.5550 | 0.9356 | 0.0492 |
-| MLP | 0.8266 | 0.7164 | 0.9544 | 0.0089 |
-| XGBoost | **0.8298** | 0.7165 | 0.9559 | 0.0058 |
-| **QACIN (Proposed, seed=42)** | 0.8266 | **0.7243** | **0.9560** | **0.0020** |
-
-- **Multi-Seed Stability (QACIN, seeds 42/1337/2025):** Vuln Accuracy `0.82664 ± 0.00027`, Macro F1 `0.72405 ± 0.00021`, Anomaly F1 `0.99943 ± 0.00016`.
-- **Paired McNemar Tests (Raw Accuracy):** QACIN significantly outperforms Logistic Regression (`χ²=416.1, p<1e-6`), Random Forest (`χ²=133.6, p<1e-6`), and LightGBM (`χ²=183.1, p<1e-6`). Against XGBoost, XGBoost leads slightly in raw accuracy (`p=0.0028`), whereas QACIN leads in **Macro F1 (`+0.0078`)**, **ECE calibration (`0.00195` vs `0.0058`)**, and **multi-task throughput** (6 simultaneous heads). Against MLP, raw accuracy is tied (`p=0.982`) with QACIN ahead on Macro F1 and ECE.
-- **Compliance Mapping Head Note (Head F):** Single-label 15-class compliance accuracy is `0.5030` (Macro F1 `0.2599`) because multiple regulatory frameworks legitimately co-apply to a single cryptographic finding — confirming why source-grounded multi-document RAG is preferred over single-class ML for legal mapping.
+| Metric | QACIN v1.0 (Attention, 3 seeds) | QACIN v2.0 (Concat, 5 seeds ± SD) | Change | Notes |
+|---|---:|---:|---:|---|
+| Active Parameters | 223,035 (incl. 39,552 dead LSTM) | **146,043** (0 dead params) | **−34.5%** | Dead LSTM removed (`QACIN-Attention v2.0` = 183,483) |
+| Vuln Accuracy (dampened `p=0.4`) | 0.82664 ± 0.00027 | **0.82667 ± 0.00089** | +0.00003 | Unweighted `Loss=none`: **0.83201** (ceiling 0.83426) |
+| Vuln Macro F1 (dampened `p=0.4`) | 0.72405 ± 0.00021 | **0.72502 ± 0.00106** | **+0.00097** | CI95 [0.72409, 0.72595] |
+| ROC-AUC (Macro OvR) | 0.95598 (seed 42) | **0.95599 ± 0.00017** | +0.00001 | Equal to tuned GBDTs within 0.0005 |
+| ECE (Raw / Val Temp-Scaled) | 0.00310 ± 0.0010 (3 seeds) | **0.00352 ± 0.00036** / **0.00326 ± 0.00024** | More stable SD | Vector/Platt Brier **0.05822**, NLL **0.37748** |
+| Critical Recall / Prec / F1 | 0.6409 / 0.5256 / 0.5775 (s42) | **0.6312 ± 0.0153** / **0.5334 ± 0.0071** / **0.5780 ± 0.0048** | Balanced | `focal_g2`: F1 **0.5783**; `balanced`: R **0.8550** (P 0.3382) |
+| Migration Ranking `NDCG@100` | 0.84934 (s42 Attn) / 0.88997 (s42 Cat) | **0.92117 ± 0.01559** (up to **0.93531**) | **+0.0718** | Huber (`SmoothL1Loss`) + weight 1.0 |
+| Risk Regression `R²` | 0.89156 (s42) | **0.89193 ± 0.00023** | **+0.00037** | Formula ceiling: **0.89174** |
+| Inference Latency (ms / 1k rows) | 1.802–1.833 (Attn) | **1.048 ± 0.190** (Concat) | **1.76× faster** | vs `QACIN-Attention v2.0` 1.846 ± 0.074 ms/1k |
 
 ---
 
-## EXP-04: Anomaly Detection (Temporal Sequence & Multi-Task)
-- **LSTM (sequence baseline, MPS):** F1 = `0.9953`, ROC-AUC = `0.9997`, FAR = `0.0000`
-- **Autoencoder (unsupervised, normal-only training):** F1 = `0.8633`, ROC-AUC = `0.9857`, FAR = `0.0469`
-- **QACIN Head B (multi-task):** F1 = `0.9993`, ROC-AUC = `0.99997`, FAR = `0.00012`
-- **Limitation:** High F1 reflects clean synthetic burst distributions in PQCTID; real-world adversarial production telemetry is expected to exhibit lower separation.
+## 2. Fair Full-Fold Baseline Comparison (ALL Models: 174,924 Train Rows)
+
+| Model | Weighting | Accuracy | Macro F1 | ROC-AUC | ECE | Crit Recall | Crit Prec | Crit F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| *Deterministic Formula Ceiling (noiseless)* | *reference* | *0.83426* | *0.72213* | — | — | — | — | — |
+| CatBoost | none | **0.83062** | 0.71639 | **0.95655** | 0.00819 | 0.4268 | 0.7063 | 0.5321 |
+| LightGBM | none | 0.82983 | 0.71458 | 0.95558 | 0.00749 | 0.4228 | 0.6980 | 0.5266 |
+| XGBoost | none | 0.82980 | 0.71645 | 0.95590 | 0.00580 | 0.4309 | 0.7067 | 0.5353 |
+| MLP (full 174,924 rows) | none | 0.82977 | 0.71669 | 0.95605 | 0.00938 | 0.4444 | 0.7039 | 0.5448 |
+| QACIN-Concat `[Loss=none]` | none | **0.83201** | 0.72147 | — | — | 0.4404 | 0.7287 | 0.5490 |
+| **XGBoost (Dampened, Optuna Tuned)** | dampened `p=0.4` | 0.82648 | **0.72609** | 0.95526 | 0.00880 | 0.6098 | 0.5576 | **0.5825** |
+| LightGBM (Dampened, Optuna Tuned) | dampened `p=0.4` | 0.82574 | 0.72385 | 0.95519 | 0.00924 | 0.6070 | 0.5490 | 0.5766 |
+| CatBoost (Dampened) | dampened `p=0.4` | 0.82659 | 0.72369 | 0.95550 | 0.00572 | 0.6003 | 0.5456 | 0.5716 |
+| Random Forest (Dampened) | dampened `p=0.4` | 0.82523 | 0.72050 | 0.95365 | 0.03766 | 0.5556 | 0.5849 | 0.5698 |
+| QACIN-Concat v2.0 (5-seed mean) | dampened `p=0.4` | 0.82667 | 0.72502 | 0.95599 | **0.00352** | 0.6312 | 0.5334 | 0.5780 |
+| Logistic Regression (Balanced) | balanced | 0.79195 | 0.67191 | 0.94323 | 0.00951 | 0.8225 | 0.3439 | 0.4850 |
+| XGBoost (Balanced) | balanced | 0.80669 | 0.69329 | 0.94975 | 0.01043 | 0.8076 | 0.3772 | 0.5142 |
+| LightGBM (Balanced) | balanced | 0.80807 | 0.69728 | 0.95002 | 0.01138 | 0.7927 | 0.3929 | 0.5254 |
+| QACIN-Concat `[Loss=balanced]` | balanced | 0.80164 | 0.67985 | — | — | **0.8550** | 0.3382 | 0.4846 |
+
+### Paired McNemar Tests (Edwards-Corrected + Holm-Bonferroni)
+| Comparison (vs `QACIN-Concat` seed 42) | `n10` | `n01` | χ² | Raw `p` | Holm `p` | Odds Ratio | Significant (α=0.05) |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| vs Logistic Regression (Dampened) | 1,632 | 1,206 | 63.65 | `< 0.001` | `< 0.001` | 1.353 | Yes |
+| vs Random Forest (Dampened) | 906 | 839 | 2.50 | 0.1141 | 0.4565 | 1.080 | No |
+| vs XGBoost (unweighted) | 766 | 871 | 6.61 | 0.0102 | 0.0609 | 0.880 | No |
+| vs XGBoost (Dampened, Tuned) | 639 | 619 | 0.29 | 0.5922 | 1.0000 | 1.032 | No |
+| vs LightGBM (Dampened, Tuned) | 670 | 622 | 1.71 | 0.1910 | 0.5731 | 1.077 | No |
+| vs CatBoost (Dampened) | 599 | 583 | 0.19 | 0.6626 | 1.0000 | 1.027 | No |
+| vs MLP (unweighted) | 1,010 | 1,114 | 4.99 | 0.0254 | 0.1271 | 0.907 | No |
 
 ---
 
-## EXP-05: Quantum Exposure & Migration Prioritization (QACIN Heads C, D, E)
-- **Quantum Exposure (Head C):** Accuracy `0.9979`, Macro F1 `0.9969`
-- **Migration Prioritization (Head D):** `P@100 = 0.9800`, `P@500 = 0.9840`, `NDCG@100 = 0.8493`, `NDCG@500 = 0.9254`, `Spearman ρ = 0.9341`
-- **Security Risk Regression (Head E):** `MAE = 0.0528`, `RMSE = 0.0695`, `R² = 0.8916`
+## 3. Architecture Ablations & Honest Multi-Task vs Single-Task Finding (`EXP-07`, `EXP-08`)
+
+Equal 12-epoch budget, seed `42`:
+- **`SharedEncoderMTL` (`111,195` params)** achieved the highest neural Accuracy (`0.82794`) and Macro F1 (`0.72748`), outperforming both `QACIN-Concat` (`0.72416`) and `QACIN-Attention` (`0.72548`).
+- **6 Independent `SingleTaskNet` models (`83,547` total params)** matched or beat multi-task learning (`vuln_4class`: Acc `0.82704`, Macro F1 `0.72600`, CritF1 `0.58117`; `risk_score_reg`: R² **`0.89244`**; `migration_priority_reg`: `NDCG@100` `0.92889`).
+- **`QACIN-Lightweight (d=48)` (`56,107` params)** achieved Acc `0.82664`, Macro F1 `0.72475`, `NDCG@100` `0.92377`.
+- **`QACIN-Residual` (`183,035` params)** achieved `NDCG@100` **`0.93552`**.
+- **Conclusion:** On tabular PQCTID data, neither cross-branch self-attention nor multi-task parameter sharing yields a consistent accuracy advantage over simpler shared-encoder, single-task, or tuned GBDT models.
 
 ---
 
-## EXP-06: Global SHAP Explainability
-- **Top 8 global mean |SHAP| contributors (XGBoost, n=1,200 test rows):**
-  1. `quantum_security_bits_theory` (`1.7156`)
-  2. `data_lifetime_years` (`0.4805`)
-  3. `sig_failure_rate` (`0.3106`)
-  4. `hsm_backed` (`0.2778`)
-  5. `nist_pqc_level` (`0.2655`)
-  6. `adversarial_score` (`0.2270`)
-  7. `key_age_ratio` (`0.2267`)
-  8. `migration_status_completed` (`0.1602`)
+## 4. Migration Priority Ranking (`EXP-06`) & Calibration (`EXP-05`)
+
+- **Top Rankers (`NDCG@100` / `R²`):** `CatBoost Regressor` (**`0.93678`** / **`0.93925`**) > `XGBoost Regressor` (`0.93356` / `0.93899`) > `QACIN-Concat Head D` (**`0.93164`**) > `LightGBM Regressor` (`0.93145`) > `Random Forest Regressor` (`0.92831`) > `Ridge` (`0.91610`) > `LightGBM LambdaMART` (`0.91193`) > `XGBoost LambdaMART` (`0.87981`). Noiseless ceiling = `0.93749`.
+- **Calibration (`EXP-05`, val-only fitting):** `QACIN-Concat Raw` achieved lowest ECE (**`0.00316`**); `QACIN-Concat Vector/Platt` achieved lowest Brier (**`0.05822`**) & NLL (**`0.37748`**); `CatBoost (Dampened)` achieved lowest Adaptive ECE (**`0.00419`**).
 
 ---
 
-## EXP-07 & EXP-08: Blockchain Verification & Hybrid Migration Overhead
-| Algorithm | Sig Bytes | Ratio vs ECDSA | Verify (µs) | Verify TPS (1-core) | Est. EVM Calldata Gas* |
-|---|---:|---:|---:|---:|---:|
-| ECDSA-secp256k1 | 71 | 1.0× | 204.0 | 4,902 | 24,936 |
-| Ed25519 | 64 | 0.9× | 82.2 | 12,166 | 24,296 |
-| RSA-2048 | 256 | 3.6× | 45.6 | 21,932 | 31,560 |
-| ML-DSA-44 | 2,420 | 34.1× | **65.2** | **15,349** | 82,472 |
-| ML-DSA-65 | 3,309 | 46.6× | 103.9 | 9,622 | 106,936 |
-| ML-DSA-87 | 4,627 | 65.2× | 163.5 | 6,117 | 138,264 |
-| Hybrid Ed25519+ML-DSA-65 | 3,373 | 47.5× | 185.0 | 5,406 | 108,472 |
-| SLH-DSA-SHA2-128f | 17,088 | 240.7× | 439.7 | 2,274 | 296,680 |
+## 5. Explainability Stability (`EXP-12`) & Robustness (`EXP-11`)
 
-*\*Analytical calldata estimate (`21,000 + 16*bytes`); excludes custom PQC verifier precompile execution cost.*
+- **TreeSHAP (XGBoost Tuned):** noise stability Spearman ρ = **`0.99694`**. Top drivers: `quantum_security_bits_theory` (1.820), `data_lifetime_years` (0.461), `sig_failure_rate` (0.295), `hsm_backed` (0.276).
+- **Integrated Gradients (QACIN-Concat v2.0):** noise stability Spearman ρ = **`0.98537`**. Branch shares: Crypto `54.7%`, Quantum `41.1%`, Telemetry `4.3%`.
+- **Robustness (EXP-11):** Mild telemetry noise (`σ=0.25`) leaves Macro F1 virtually unchanged (`0.72390` vs `0.72416`); severe missingness (`25%`) reduces Macro F1 to `0.65418`; dropping the entire telemetry branch collapses Critical F1 to `0.0951`; flipping `Q-bits` sign reduces Macro F1 to `0.64359`.
 
 ---
 
-## EXP-09: Legal RAG Provision Mapping Accuracy
-- `vector_backend = faiss_tfidf_cosine`, 15 authoritative provisions, 12 curated technical-legal benchmark queries:
-- **Recall@1 = `1.0000` | Recall@3 = `1.0000` | MRR = `1.0000`.**
+## 6. Post-Quantum Cryptography, Blockchain & Governance Results
 
----
+### 6.1 OpenSSL 4.1.0 Key Establishment (Apple M2, Fair Ephemeral Cost, `eq4 = kg + enc + dec`)
+- `ML-KEM-512` (`n=200`): `56.93 µs` | **`ML-KEM-768` (`n=200`): `84.75 µs`** (faster than `ECDH-P256` **`93.31 µs`** & `X25519` **`109.83 µs`** once sender ephemeral keygen is included!) | `ML-KEM-1024` (`n=200`): `121.12 µs`
+- `X25519MLKEM768` (`n=200`): **`198.46 µs`** (2.34× ML-KEM-768 Eq. 4 total) | `SecP256r1MLKEM768` (`n=200`): **`192.41 µs`**
+- `RSA-2048` (`n=100`): `45,913.39 µs` | `RSA-3072` (`n=25`): `151,566.28 µs` | `RSA-4096` (`n=15`): `377,692.00 µs`
 
-## EXP-10: QACIN Ablation Study (Identical Splits & Hyperparameters)
-| Variant | Vuln Acc | Macro F1 | Anom F1 | Q-Exp F1 | Risk R² |
-|---|---:|---:|---:|---:|---:|
-| Full QACIN (seed 42) | 0.8266 | 0.7243 | 0.9993 | 0.9969 | 0.8916 |
-| w/o Crypto Encoder | 0.8084 | 0.6891 | 0.9995 | 0.9969 | 0.8644 |
-| w/o Temporal Encoder | 0.7853 | 0.5801 | **0.1200** | 0.9943 | 0.8068 |
-| w/o Quantum Encoder | 0.7735 | 0.6486 | 0.9993 | **0.2539** | 0.8274 |
-| w/o Attention Fusion (Concat) | **0.8267** | **0.7258** | 0.9993 | 0.9968 | **0.8919** |
+### 6.2 PQClean Cross-Validation & Hybrid Constructions (`pqcrypto 1.0.0`)
+- SP 800-227 HKDF-SHA3-256 Hybrid KEM: `X25519+ML-KEM-768` total **`254.18 µs`** (`n=120`, verified); `P-256+ML-KEM-768` total **`266.79 µs`** (`n=120`, verified).
+- Canonical Hybrid Composite Signature `PQLGM-HYB-SIG-V1` (`Ed25519 + ML-DSA-65`, `3,419 B`): `n=100`, verify **`181.86 µs`** (blockchain testbed: **`183.3 µs`**, `~5,455` single-core TPS, `48.1×` ECDSA sig size).
 
-**Scientific Conclusion on Attention:** All three domain-specific branches are indispensable. However, self-attention across 3 static branch tokens did **not** outperform concatenation fusion (`0.7243` vs `0.7258` Macro F1). Accordingly, concatenation fusion is preferred for lightweight deployment until multi-step cross-event attention sequences are evaluated.
+### 6.3 Blockchain Policy Epochs & Negative Security Tests (`EXP-16`)
+- **9/9 fail-closed negative security tests PASSED** (tamper, wrong pubkey, truncated hybrid, missing component, single-bitflip, replay nonce, downgrade, unknown algorithm).
+- **Python ↔ Solidity parity (Epoch 2027):** `legacy_classical` **6/6**, `hybrid_transition` **5/6** (RSA-2048 rejected; ECDSA/Ed25519 warned), `pqc_only` **3/6**.
 
----
-
-## Reproducibility
-Run `python3 experiments/run_all_experiments.py` from `PQLGM-AI/`.
+### 6.4 Governance Sensitivity (`2,000` Weight Draws) & Legal RAG (`EXP-19`)
+- **Legacy Baseline:** `G=40.00`, Level 1, `P(L4)=0.00`
+- **Hybrid Transition (`ML-DSA-65` OR `Hybrid-Ed25519-MLDSA65`):** `G=84.50`, **Level 3** (mandatory caps block Level 4: `P(L4_uncapped)=0.31`, **`P(L4_capped)=0.00`**)
+- **Target PQC-Governed:** `G=100.00`, Level 4, `P(L4)=1.00`
+- **Legal RAG (`EXP-19`, 17 provisions / 11 instruments, 36 curated queries):** Recall@1 = `1.00`, Recall@3 = `1.00`, MRR = `1.00`, Out-of-scope flagged = `1.00` (distinctive statutory vocabulary; not a substitute for full corpus testing).

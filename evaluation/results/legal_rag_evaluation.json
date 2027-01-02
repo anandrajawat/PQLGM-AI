@@ -1,82 +1,285 @@
 {
-  "experiment": "Exp 9: Legal RAG Provision Mapping Accuracy",
+  "experiment": "Exp 9 / EXP-19: Expanded Legal RAG Provision Mapping Evaluation",
   "vector_backend": "faiss_tfidf_cosine",
-  "num_queries": 12,
+  "num_indexed_provisions": 17,
+  "num_queries": 36,
   "recall_at_1": 1.0,
   "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "precision_at_3_single_target": 0.3333,
   "mrr": 1.0,
+  "out_of_scope_queries_tested": 3,
+  "out_of_scope_flagged_rate": 1.0,
+  "scope_note": "Evaluates retrieval across 36 curated queries over 17 indexed provisions; does not substitute for full statutory corpus evaluation or legal counsel.",
   "query_details": [
     {
       "query": "Replace RSA-2048 and ECDH key transport against HNDL threats",
       "expected": "NIST-FIPS-203-S4",
       "rank": 1,
-      "top_1": "NIST-FIPS-203-S4"
+      "top_1": "NIST-FIPS-203-S4",
+      "top_1_score": 0.2904
+    },
+    {
+      "query": "Module-lattice key encapsulation mechanism for TLS confidentiality",
+      "expected": "NIST-FIPS-203-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-203-S4",
+      "top_1_score": 0.3316
+    },
+    {
+      "query": "Hybrid X25519 key establishment transition SP 800-227",
+      "expected": "NIST-FIPS-203-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-203-S4",
+      "top_1_score": 0.3678
     },
     {
       "query": "Quantum-resistant digital signature ML-DSA replacing ECDSA blockchain",
       "expected": "NIST-FIPS-204-S4",
       "rank": 1,
-      "top_1": "NIST-FIPS-204-S4"
+      "top_1": "NIST-FIPS-204-S4",
+      "top_1_score": 0.4567
+    },
+    {
+      "query": "Post-quantum authentication and non-repudiation replacing Ed25519",
+      "expected": "NIST-FIPS-204-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-204-S4",
+      "top_1_score": 0.2624
+    },
+    {
+      "query": "Sign AI model weights with FIPS 204 lattice signatures",
+      "expected": "NIST-FIPS-204-S4",
+      "rank": 1,
+      "top_1": "NIST-FIPS-204-S4",
+      "top_1_score": 0.234
     },
     {
       "query": "Stateless hash-based SLH-DSA signature for firmware root CA",
       "expected": "NIST-FIPS-205-S4",
       "rank": 1,
-      "top_1": "NIST-FIPS-205-S4"
+      "top_1": "NIST-FIPS-205-S4",
+      "top_1_score": 0.5456
     },
     {
-      "query": "EU AI Act cybersecurity robustness adversarial model integrity",
-      "expected": "EU-AI-ACT-ART-15",
+      "query": "Conservative hash-based signatures for cryptographic diversity",
+      "expected": "NIST-FIPS-205-S4",
       "rank": 1,
-      "top_1": "EU-AI-ACT-ART-15"
-    },
-    {
-      "query": "AI explainability transparency human oversight SHAP",
-      "expected": "EU-AI-ACT-ART-13",
-      "rank": 1,
-      "top_1": "EU-AI-ACT-ART-13"
-    },
-    {
-      "query": "GDPR state of the art encryption security of processing personal data",
-      "expected": "EU-GDPR-ART-32",
-      "rank": 1,
-      "top_1": "EU-GDPR-ART-32"
-    },
-    {
-      "query": "GDPR 72 hours personal data breach notification",
-      "expected": "EU-GDPR-ART-33",
-      "rank": 1,
-      "top_1": "EU-GDPR-ART-33"
-    },
-    {
-      "query": "FATF virtual assets VASP wallet travel rule blockchain AML",
-      "expected": "FATF-VA-2021-REC15",
-      "rank": 1,
-      "top_1": "FATF-VA-2021-REC15"
-    },
-    {
-      "query": "India DPDP Act 2023 reasonable security safeguards MeitY",
-      "expected": "IN-DPDP-ACT-S8",
-      "rank": 1,
-      "top_1": "IN-DPDP-ACT-S8"
-    },
-    {
-      "query": "India CERT-In 6 hours cyber incident reporting 180 days log retention",
-      "expected": "IN-CERTIN-2022-S70B",
-      "rank": 1,
-      "top_1": "IN-CERTIN-2022-S70B"
-    },
-    {
-      "query": "India IT Act Section 43A compensation sensitive personal data",
-      "expected": "IN-ITACT-S43A",
-      "rank": 1,
-      "top_1": "IN-ITACT-S43A"
+      "top_1": "NIST-FIPS-205-S4",
+      "top_1_score": 0.2801
     },
     {
       "query": "NIST Cybersecurity Framework 2.0 PR.DS data security inventory",
       "expected": "NIST-CSF-2.0-PR.DS",
       "rank": 1,
-      "top_1": "NIST-CSF-2.0-PR.DS"
+      "top_1": "NIST-CSF-2.0-PR.DS",
+      "top_1_score": 0.4022
+    },
+    {
+      "query": "Maintain CBOM cryptographic bill of materials data at rest transit",
+      "expected": "NIST-CSF-2.0-PR.DS",
+      "rank": 1,
+      "top_1": "NIST-CSF-2.0-PR.DS",
+      "top_1_score": 0.3258
+    },
+    {
+      "query": "Continuous anomaly monitoring governance oversight ID.RA DE.CM",
+      "expected": "NIST-CSF-2.0-GV.SC",
+      "rank": 1,
+      "top_1": "NIST-CSF-2.0-GV.SC",
+      "top_1_score": 0.3109
+    },
+    {
+      "query": "Track remediation accountability and anomalous signature failures",
+      "expected": "NIST-CSF-2.0-GV.SC",
+      "rank": 1,
+      "top_1": "NIST-CSF-2.0-GV.SC",
+      "top_1_score": 0.3537
+    },
+    {
+      "query": "EU AI Act cybersecurity robustness adversarial model integrity",
+      "expected": "EU-AI-ACT-ART-15",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-15",
+      "top_1_score": 0.4334
+    },
+    {
+      "query": "Protect high-risk AI from poisoning and unauthorized access",
+      "expected": "EU-AI-ACT-ART-15",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-15",
+      "top_1_score": 0.3462
+    },
+    {
+      "query": "Regulation 2026/1744 high-risk AI robustness requirements",
+      "expected": "EU-AI-ACT-ART-15",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-15",
+      "top_1_score": 0.4262
+    },
+    {
+      "query": "AI explainability transparency human oversight SHAP",
+      "expected": "EU-AI-ACT-ART-13",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-13",
+      "top_1_score": 0.441
+    },
+    {
+      "query": "Deployer interpretation and human-in-the-loop Article 14",
+      "expected": "EU-AI-ACT-ART-13",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-13",
+      "top_1_score": 0.3049
+    },
+    {
+      "query": "Automatic lifecycle event logging and traceability for high-risk AI",
+      "expected": "EU-AI-ACT-ART-12",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-12",
+      "top_1_score": 0.3537
+    },
+    {
+      "query": "Tamper-evident audit chains record keeping EU AI Act Art 12",
+      "expected": "EU-AI-ACT-ART-12",
+      "rank": 1,
+      "top_1": "EU-AI-ACT-ART-12",
+      "top_1_score": 0.4465
+    },
+    {
+      "query": "GDPR right to erasure deleting personal data immutable blockchain",
+      "expected": "EU-GDPR-ART-17",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-17",
+      "top_1_score": 0.3718
+    },
+    {
+      "query": "EDPB Guidelines 02/2025 salted hashes personal data deletion",
+      "expected": "EU-GDPR-ART-17",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-17",
+      "top_1_score": 0.3228
+    },
+    {
+      "query": "Crypto-shredding off-chain data Article 17 right to be forgotten",
+      "expected": "EU-GDPR-ART-17",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-17",
+      "top_1_score": 0.4267
+    },
+    {
+      "query": "GDPR data protection by design and default cryptographic agility",
+      "expected": "EU-GDPR-ART-25",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-25",
+      "top_1_score": 0.398
+    },
+    {
+      "query": "Embed privacy engineering safeguards at design time Article 25",
+      "expected": "EU-GDPR-ART-25",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-25",
+      "top_1_score": 0.4897
+    },
+    {
+      "query": "GDPR state of the art encryption security of processing personal data",
+      "expected": "EU-GDPR-ART-32",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-32",
+      "top_1_score": 0.4582
+    },
+    {
+      "query": "Pseudonymization and encryption for long retention personal data Art 32",
+      "expected": "EU-GDPR-ART-32",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-32",
+      "top_1_score": 0.3797
+    },
+    {
+      "query": "GDPR 72 hours personal data breach notification",
+      "expected": "EU-GDPR-ART-33",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-33",
+      "top_1_score": 0.4086
+    },
+    {
+      "query": "Notify supervisory authority of key compromise breach",
+      "expected": "EU-GDPR-ART-33",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-33",
+      "top_1_score": 0.397
+    },
+    {
+      "query": "Mandatory data protection impact assessment DPIA high-risk AI",
+      "expected": "EU-GDPR-ART-35",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-35",
+      "top_1_score": 0.4584
+    },
+    {
+      "query": "Prior DPIA before deploying new blockchain profiling technologies",
+      "expected": "EU-GDPR-ART-35",
+      "rank": 1,
+      "top_1": "EU-GDPR-ART-35",
+      "top_1_score": 0.2746
+    },
+    {
+      "query": "FATF virtual assets VASP wallet travel rule blockchain AML",
+      "expected": "FATF-VA-2021-REC15",
+      "rank": 1,
+      "top_1": "FATF-VA-2021-REC15",
+      "top_1_score": 0.4575
+    },
+    {
+      "query": "Cross-VASP messaging custody and counterparty verification guidance",
+      "expected": "FATF-VA-2021-REC15",
+      "rank": 1,
+      "top_1": "FATF-VA-2021-REC15",
+      "top_1_score": 0.3275
+    },
+    {
+      "query": "India DPDP Act 2023 reasonable security safeguards MeitY",
+      "expected": "IN-DPDP-ACT-S8",
+      "rank": 1,
+      "top_1": "IN-DPDP-ACT-S8",
+      "top_1_score": 0.3652
+    },
+    {
+      "query": "DPDP Rules 2025 Rule 6 safeguards and Rule 7 72-hour breach report",
+      "expected": "IN-DPDP-ACT-S8",
+      "rank": 1,
+      "top_1": "IN-DPDP-ACT-S8",
+      "top_1_score": 0.4044
+    },
+    {
+      "query": "India CERT-In 6 hours cyber incident reporting 180 days log retention",
+      "expected": "IN-CERTIN-2022-S70B",
+      "rank": 1,
+      "top_1": "IN-CERTIN-2022-S70B",
+      "top_1_score": 0.4995
+    },
+    {
+      "query": "India IT Act Section 43A compensation sensitive personal data",
+      "expected": "IN-ITACT-S43A",
+      "rank": 1,
+      "top_1": "IN-ITACT-S43A",
+      "top_1_score": 0.4698
+    }
+  ],
+  "out_of_scope_details": [
+    {
+      "query": "recipe for chocolate chip cookies baking temperature",
+      "flagged_unsupported": true,
+      "top_score": 0.0
+    },
+    {
+      "query": "FIFA world cup football match score predictions",
+      "flagged_unsupported": true,
+      "top_score": 0.0
+    },
+    {
+      "query": "agricultural fertilizer nitrogen dosage for wheat crops",
+      "flagged_unsupported": true,
+      "top_score": 0.0
     }
   ]
 }

@@ -1,129 +1,241 @@
 {
-  "kem": [
+  "pqcrypto_version": "1.0.0 (PQClean C)",
+  "combiner_standard": "NIST SP 800-227 (Sept 2025) HKDF-SHA3-256 transcript-binding pattern",
+  "kem_crossval": [
     {
       "algorithm": "ML-KEM-512",
-      "backend": "pqcrypto (PQClean C)",
-      "iterations": 100,
+      "backend": "pqcrypto 1.0.0 (PQClean C)",
+      "iterations": 120,
+      "warmup": 10,
       "verified": true,
       "pub_key_bytes": 800,
       "priv_key_bytes": 1632,
       "ciphertext_bytes": 768,
       "shared_secret_bytes": 32,
-      "keygen_mean_us": 21.455,
-      "encap_mean_us": 27.545,
-      "decap_mean_us": 33.981
+      "keygen_mean_us": 19.735,
+      "keygen_stats": {
+        "mean_us": 19.735,
+        "median_us": 19.375,
+        "std_us": 2.353,
+        "p95_us": 20.131,
+        "p99_us": 32.239,
+        "throughput_ops_s": 50672.21
+      },
+      "encap_mean_us": 25.518,
+      "encap_stats": {
+        "mean_us": 25.518,
+        "median_us": 24.875,
+        "std_us": 2.969,
+        "p95_us": 26.892,
+        "p99_us": 40.717,
+        "throughput_ops_s": 39187.9
+      },
+      "decap_mean_us": 31.445,
+      "decap_stats": {
+        "mean_us": 31.445,
+        "median_us": 30.792,
+        "std_us": 3.856,
+        "p95_us": 32.071,
+        "p99_us": 50.748,
+        "throughput_ops_s": 31801.42
+      },
+      "total_eq4_mean_us": 76.698
     },
     {
       "algorithm": "ML-KEM-768",
-      "backend": "pqcrypto (PQClean C)",
-      "iterations": 100,
+      "backend": "pqcrypto 1.0.0 (PQClean C)",
+      "iterations": 120,
+      "warmup": 10,
       "verified": true,
       "pub_key_bytes": 1184,
       "priv_key_bytes": 2400,
       "ciphertext_bytes": 1088,
       "shared_secret_bytes": 32,
-      "keygen_mean_us": 33.655,
-      "encap_mean_us": 41.546,
-      "decap_mean_us": 49.994
+      "keygen_mean_us": 32.419,
+      "keygen_stats": {
+        "mean_us": 32.419,
+        "median_us": 31.333,
+        "std_us": 3.269,
+        "p95_us": 37.499,
+        "p99_us": 47.95,
+        "throughput_ops_s": 30845.97
+      },
+      "encap_mean_us": 41.004,
+      "encap_stats": {
+        "mean_us": 41.004,
+        "median_us": 39.25,
+        "std_us": 5.22,
+        "p95_us": 52.082,
+        "p99_us": 62.927,
+        "throughput_ops_s": 24387.59
+      },
+      "decap_mean_us": 48.59,
+      "decap_stats": {
+        "mean_us": 48.59,
+        "median_us": 46.895,
+        "std_us": 4.917,
+        "p95_us": 60.019,
+        "p99_us": 70.423,
+        "throughput_ops_s": 20580.55
+      },
+      "total_eq4_mean_us": 122.013
     },
     {
       "algorithm": "ML-KEM-1024",
-      "backend": "pqcrypto (PQClean C)",
-      "iterations": 100,
+      "backend": "pqcrypto 1.0.0 (PQClean C)",
+      "iterations": 120,
+      "warmup": 10,
       "verified": true,
       "pub_key_bytes": 1568,
       "priv_key_bytes": 3168,
       "ciphertext_bytes": 1568,
       "shared_secret_bytes": 32,
-      "keygen_mean_us": 48.238,
-      "encap_mean_us": 57.55,
-      "decap_mean_us": 67.939
+      "keygen_mean_us": 49.017,
+      "keygen_stats": {
+        "mean_us": 49.017,
+        "median_us": 47.333,
+        "std_us": 5.371,
+        "p95_us": 61.475,
+        "p99_us": 73.003,
+        "throughput_ops_s": 20400.92
+      },
+      "encap_mean_us": 59.631,
+      "encap_stats": {
+        "mean_us": 59.631,
+        "median_us": 56.875,
+        "std_us": 13.498,
+        "p95_us": 72.154,
+        "p99_us": 88.432,
+        "throughput_ops_s": 16769.73
+      },
+      "decap_mean_us": 69.862,
+      "decap_stats": {
+        "mean_us": 69.862,
+        "median_us": 66.834,
+        "std_us": 16.874,
+        "p95_us": 80.96,
+        "p99_us": 99.479,
+        "throughput_ops_s": 14313.98
+      },
+      "total_eq4_mean_us": 178.51
     }
   ],
-  "sign": [
+  "hybrid_kem_benchmarks": [
     {
-      "algorithm": "ML-DSA-44",
-      "backend": "pqcrypto (PQClean C)",
-      "is_pqc": true,
-      "pub_key_bytes": 1312,
-      "priv_key_bytes": 2560,
-      "signature_bytes": 2420,
+      "scheme": "X25519+ML-KEM-768",
+      "combiner": "HKDF-SHA3-256 transcript-binding (NIST SP 800-227 pattern)",
+      "iterations": 120,
       "verified": true,
-      "keygen_us": 91.375,
-      "sign_us": 3538.458,
-      "verify_us": 66.292,
-      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+      "pub_key_bytes": 1216,
+      "ciphertext_bytes": 1120,
+      "shared_secret_bytes": 32,
+      "keygen_stats": {
+        "mean_us": 60.822,
+        "median_us": 58.709,
+        "std_us": 5.276,
+        "p95_us": 75.731,
+        "p99_us": 80.898,
+        "throughput_ops_s": 16441.28
+      },
+      "encap_stats": {
+        "mean_us": 106.92,
+        "median_us": 101.875,
+        "std_us": 12.479,
+        "p95_us": 137.934,
+        "p99_us": 161.706,
+        "throughput_ops_s": 9352.8
+      },
+      "decap_stats": {
+        "mean_us": 86.435,
+        "median_us": 82.52,
+        "std_us": 10.421,
+        "p95_us": 109.817,
+        "p99_us": 128.409,
+        "throughput_ops_s": 11569.43
+      },
+      "total_stats": {
+        "mean_us": 254.177,
+        "median_us": 243.562,
+        "std_us": 23.655,
+        "p95_us": 314.786,
+        "p99_us": 343.71,
+        "throughput_ops_s": 3934.27
+      }
     },
     {
-      "algorithm": "ML-DSA-65",
-      "backend": "pqcrypto (PQClean C)",
-      "is_pqc": true,
-      "pub_key_bytes": 1952,
-      "priv_key_bytes": 4032,
-      "signature_bytes": 3309,
+      "scheme": "P-256+ML-KEM-768",
+      "combiner": "HKDF-SHA3-256 transcript-binding (NIST SP 800-227 pattern)",
+      "iterations": 120,
       "verified": true,
-      "keygen_us": 135.625,
-      "sign_us": 4874.0,
-      "verify_us": 111.583,
-      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
-    },
-    {
-      "algorithm": "ML-DSA-87",
-      "backend": "pqcrypto (PQClean C)",
-      "is_pqc": true,
-      "pub_key_bytes": 2592,
-      "priv_key_bytes": 4896,
-      "signature_bytes": 4627,
-      "verified": true,
-      "keygen_us": 189.5,
-      "sign_us": 6972.75,
-      "verify_us": 161.916,
-      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
-    },
-    {
-      "algorithm": "SLH-DSA-SHA2-128f",
-      "backend": "pqcrypto (PQClean C)",
-      "is_pqc": true,
-      "pub_key_bytes": 32,
-      "priv_key_bytes": 64,
-      "signature_bytes": 17088,
-      "verified": true,
-      "keygen_us": 321.0,
-      "sign_us": 6641.875,
-      "verify_us": 388.125,
-      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
-    },
-    {
-      "algorithm": "SLH-DSA-SHAKE-128f",
-      "backend": "pqcrypto (PQClean C)",
-      "is_pqc": true,
-      "pub_key_bytes": 32,
-      "priv_key_bytes": 64,
-      "signature_bytes": 17088,
-      "verified": true,
-      "keygen_us": 841.125,
-      "sign_us": 18936.75,
-      "verify_us": 1190.459,
-      "message_sha256": "4153e6d5fbf2dbdb4cb2435c2abff243ca95e1936ba4d9cbe59c94b94c999530"
+      "pub_key_bytes": 1249,
+      "ciphertext_bytes": 1153,
+      "shared_secret_bytes": 32,
+      "keygen_stats": {
+        "mean_us": 47.463,
+        "median_us": 46.355,
+        "std_us": 3.17,
+        "p95_us": 54.461,
+        "p99_us": 59.115,
+        "throughput_ops_s": 21068.94
+      },
+      "encap_stats": {
+        "mean_us": 113.035,
+        "median_us": 112.25,
+        "std_us": 3.271,
+        "p95_us": 117.422,
+        "p99_us": 127.643,
+        "throughput_ops_s": 8846.79
+      },
+      "decap_stats": {
+        "mean_us": 106.294,
+        "median_us": 105.334,
+        "std_us": 4.584,
+        "p95_us": 107.806,
+        "p99_us": 130.574,
+        "throughput_ops_s": 9407.86
+      },
+      "total_stats": {
+        "mean_us": 266.793,
+        "median_us": 264.188,
+        "std_us": 8.244,
+        "p95_us": 276.725,
+        "p99_us": 309.568,
+        "throughput_ops_s": 3748.23
+      }
     }
   ],
-  "hybrid_sig_demo": {
-    "mode": "composite_domain_separated_dual_signature",
-    "classical_component": "Ed25519",
-    "pqc_component": "ML-DSA-65",
+  "hybrid_signature_benchmark": {
+    "scheme": "Hybrid-Ed25519-MLDSA65",
+    "format": "PQLGM-HYB-SIG-V1",
+    "iterations": 100,
     "verified": true,
-    "combined_pub_key_bytes": 1984,
-    "combined_signature_bytes": 3373,
-    "total_keygen_us": 808.75,
-    "total_sign_us": 4989.333,
-    "total_verify_us": 182.166,
-    "protocol_compatibility_note": "Composite signatures increase payload sizes and require verifiers to enforce BOTH checks (logical AND) with domain separation. Merely attaching two algorithms without binding the message context does not automatically guarantee hybrid security."
-  },
-  "hybrid_kem_aead_demo": {
-    "scheme": "ML-KEM-768 + AES-256-GCM",
-    "verified": true,
-    "kem_ciphertext_bytes": 1088,
-    "aead_ciphertext_bytes": 480,
-    "total_roundtrip_us": 147.333
+    "pub_key_bytes": 1984,
+    "raw_component_sig_bytes": 3373,
+    "encoded_signature_bytes": 3419,
+    "encoding_overhead_bytes": 46,
+    "keygen_stats": {
+      "mean_us": 160.345,
+      "median_us": 157.688,
+      "std_us": 9.709,
+      "p95_us": 174.629,
+      "p99_us": 203.42,
+      "throughput_ops_s": 6236.57
+    },
+    "sign_stats": {
+      "mean_us": 5002.042,
+      "median_us": 4996.375,
+      "std_us": 114.173,
+      "p95_us": 5237.271,
+      "p99_us": 5335.276,
+      "throughput_ops_s": 199.92
+    },
+    "verify_stats": {
+      "mean_us": 181.859,
+      "median_us": 179.709,
+      "std_us": 9.905,
+      "p95_us": 196.975,
+      "p99_us": 224.431,
+      "throughput_ops_s": 5498.76
+    }
   }
 }

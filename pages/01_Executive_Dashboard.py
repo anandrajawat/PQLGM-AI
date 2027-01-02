@@ -77,7 +77,7 @@ with r2c1:
     render_kpi_card(
         "QACIN Model Performance",
         f"{mf1:.4f}",
-        f"Macro F1 (±{std:.4f}) · 3-seed grouped test split",
+        f"Macro F1 (±{std:.4f}) · 5-seed grouped test split",
         accent=PALETTE["accent_secondary"],
         badge="READY",
     )
@@ -91,9 +91,9 @@ with r2c2:
     )
 with r2c3:
     render_kpi_card(
-        "Compliance Retrieval (EXP-09)",
+        "Compliance Retrieval (EXP-19)",
         f"MRR {rag_eval.get('mrr', 0):.2f}",
-        f"Recall@3: {rag_eval.get('recall_at_3', 0):.2f} · 15 verified provisions",
+        f"Recall@3: {rag_eval.get('recall_at_3', 0):.2f} · 17 mapped provisions",
         accent=PALETTE["success"],
         badge="GROUNDED",
     )

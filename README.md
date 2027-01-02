@@ -15,16 +15,27 @@ AI-driven blockchain ecosystems depend heavily on classical asymmetric cryptogra
 4. Evaluates blockchain signature verification and hybrid migration overhead.
 5. Maps technical findings to verified regulatory frameworks (EU AI Act, GDPR, NIST, FATF, India DPDP/IT Act/CERT-In).
 
-## 2. Verified Experimental Results (Apple M2, OpenSSL 4.1.0, PQCTID 250K)
-- **EXP-01 OpenSSL 4.1.0 Benchmarks:** `37/37` verified (`ML-KEM-768` keygen `31.7 µs` vs `RSA-2048` `37,994 µs`; `ML-DSA-44` verify `59.1 µs` vs `ECDSA-secp256k1` `174.1 µs`; SHA2-based SLH-DSA is ~5–6× faster than SHAKE on Apple Silicon).
-- **EXP-02 & EXP-03 Vulnerability Classification (grouped `system_id` 70/15/15 split):**
-  - `XGBoost`: Acc `0.8298` | Macro F1 `0.7165` | ROC-AUC `0.9559` | ECE `0.0058`
-  - **Proposed `QACIN` (3 seeds: 42, 1337, 2025):** Vuln Acc `0.8266 ± 0.0003` | **Macro F1 `0.7241 ± 0.0002`** | **ROC-AUC `0.9560`** | **ECE `0.0020`** | Anomaly F1 `0.9994` | Risk `R²=0.8916` | `NDCG@100=0.8493` (`P@100=0.980`, `ρ=0.9341`)
-- **EXP-04 Anomaly Detection:** `LSTM` F1 `0.9953` (FAR `0.0000`), `Autoencoder` F1 `0.8633` (FAR `0.0469`), `QACIN Head B` F1 `0.9993` (FAR `0.00012`).
-- **EXP-06 SHAP Top Features:** `quantum_security_bits_theory` (`1.716`), `data_lifetime_years` (`0.480`), `sig_failure_rate` (`0.311`), `hsm_backed` (`0.278`).
-- **EXP-07/08 Blockchain Testbed:** `ML-DSA-44` verifies in `65.2 µs` (~15,349 TPS single-core) vs `ECDSA-secp256k1` `204.0 µs` (~4,902 TPS) at `34.1×` signature size (`2,420 B`). Tamper rejection: `PASSED`.
-- **EXP-09 Legal RAG:** `Recall@1 = 1.0`, `Recall@3 = 1.0`, `MRR = 1.0` across 12 canonical queries over 15 authoritative provisions.
-- **EXP-10 Ablation Study:** Removing any of the 3 encoders sharply degrades performance (`Anom F1` collapses to `0.120` without Temporal; `Q-Exp F1` collapses to `0.254` without Quantum). On static 3-token fusion, concatenation (`0.7258`) slightly beats self-attention (`0.7243`).
+## 2. Verified Experimental Results (v2.0 — Apple M2, OpenSSL 4.1.0, PQClean, PQCTID 250K)
+> **Disclosure:** PQCTID labels derive from a documented synthetic formula plus `N(0, 0.08)` noise (noiseless ceiling: Acc `0.83426`, Risk `R²=0.89174`, `NDCG@100=0.93749`). See [DATA_LEAKAGE_AUDIT.md](documentation/DATA_LEAKAGE_AUDIT.md) and [FINAL_EXPERIMENT_REPORT.md](reports/FINAL_EXPERIMENT_REPORT.md).
+
+- **OpenSSL 4.1.0 Benchmarks (37 suites / 34 distinct algorithms, fair ephemeral keygen included):**
+  - `ML-KEM-768` (`n=200`): Eq. 4 total **`84.75 µs`** vs `ECDH-P256` **`93.31 µs`**, `X25519` **`109.83 µs`**, and `RSA-2048` **`45,913.39 µs`**.
+  - `X25519MLKEM768` (`n=200`): Eq. 4 total **`198.46 µs`** (2.34× ML-KEM-768); `SecP256r1MLKEM768` **`192.41 µs`**.
+  - `ML-DSA-44` (`n=200`): verify `61.49 µs` vs `ECDSA-secp256k1` `184.18 µs` and `Ed25519` `83.65 µs`.
+- **PQClean Hybrid Constructions (`pqcrypto 1.0.0`):**
+  - SP 800-227 HKDF-SHA3-256 Hybrid KEM: `X25519+ML-KEM-768` total `254.18 µs`, `P-256+ML-KEM-768` total `266.79 µs` (`n=120`, verified).
+  - Canonical Hybrid Signature `PQLGM-HYB-SIG-V1` (`Ed25519 + ML-DSA-65`, `3,419 B`): verify `181.86 µs` (`n=100`, fail-closed).
+- **Fair Full-Fold Vulnerability Classification (`n_train = 174,924`, grouped `system_id` 4,550/975/975):**
+  - *Unweighted:* `QACIN-Concat [Loss=none]` Acc **`0.83201`** | `CatBoost` **`0.83062`** (AUC **`0.95655`**) | `LightGBM` `0.82983` | `XGBoost` `0.82980` | `MLP` `0.82977`.
+  - *Dampened (`p=0.4`):* Optuna-tuned `XGBoost` Macro F1 **`0.72609`** (CritF1 **`0.5825`**) | `QACIN-Concat v2.0` (5 seeds, **146,043 params, zero dead LSTM**) Acc `0.82667 ± 0.00089`, Macro F1 **`0.72502 ± 0.00106`**, ECE **`0.00352 ± 0.00036`** (temp-scaled **`0.00326`**), CritR `0.6312` / CritP `0.5334` / CritF1 `0.5780`, `NDCG@100` **`0.92117 ± 0.01559`**, Risk `R²=0.89193`.
+  - *Balanced Critical recall:* `QACIN-Concat [balanced]` `85.50%` (P `33.82%`), `LR [balanced]` `82.25%` (P `34.39%`), `XGB [balanced]` `80.76%` (P `37.72%`).
+- **Honest MTL vs STL & Architecture Ablations (equal 12 epochs):** `SharedEncoderMTL` (`111,195` params) achieved highest neural Macro F1 (`0.72748`); 6 independent `SingleTaskNet` models (`83,547` total params) reached Risk `R²=0.89244` and `Vuln Macro F1=0.72600`.
+- **EXP-06 Migration Ranking (`NDCG@100`):** `CatBoost Reg` **`0.93678`** > `XGBoost Reg` `0.93356` > `QACIN-Concat Head D` **`0.93164`** > `LightGBM Reg` `0.93145` > `RF Reg` `0.92831` > `Ridge` `0.91610` > `LGBM LambdaMART` `0.91193` > `XGB LambdaMART` `0.87981`.
+- **EXP-05 Calibration (val-only):** `QACIN-Concat Raw` ECE **`0.00316`**; Vector/Platt Brier **`0.05822`**, NLL **`0.37748`**; `CatBoost Dampened` AECE **`0.00419`**.
+- **EXP-12 Explainability Stability (σ=0.05):** TreeSHAP (XGBoost) ρ = **`0.99694`**; Integrated Gradients (QACIN-Concat) ρ = **`0.98537`**.
+- **EXP-16 Blockchain Testbed:** **9/9** fail-closed negative security tests passed; Python↔Solidity policy epoch parity verified (`legacy_classical` **6/6**, `hybrid_transition` **5/6**, `pqc_only` **3/6**).
+- **EXP-19 Legal RAG (17 provisions from 11 instruments, 36 curated queries):** Recall@1/3/5 = `1.00`, MRR = `1.00`, OOS flagged = `1.00`.
+- **Governance Sensitivity (2,000 weight draws):** Both Hybrid archetypes (`ML-DSA-65` and `Hybrid-Ed25519-MLDSA65`) score `G=84.50`, capped at **Level 3** under mandatory-control rules (`P(L4_capped)=0.00`).
 
 ## 3. Repository Structure
 ```text
@@ -65,14 +76,18 @@ python3 -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Reproduce Full Dataset, Benchmarks, Models & Graphs
+### Reproduce Full Dataset, Benchmarks, Models, Rankings, Governance & Graphs
 ```bash
 python3 data_generation/generate_pqctid.py
 python3 data_validation/validate_pqctid.py
+python3 pqc_engine/pqc_manager.py
+python3 blockchain_engine/pqc_chain.py
+python3 governance_engine/framework.py
+python3 legal_intelligence/rag_engine.py
 python3 ai_models/train_baselines.py
 python3 qacin_architecture/train_qacin.py
+python3 ai_models/train_ranking_and_calibration.py
 python3 explainable_ai/shap_explainer.py
-python3 blockchain_engine/pqc_chain.py
 python3 visualizations/generate_visualizations.py
 python3 -m pytest tests/test_pqlgm_ai.py -v
 ```
@@ -86,11 +101,11 @@ docker compose --profile full up --build
 Access Streamlit at `http://localhost:8501`.
 
 ### Streamlit Community Cloud
-Connect the GitHub repository with entry point **`app.py`** and Python version from `runtime.txt` (`python-3.12`). Because the full 96 MB dataset and 41 MB Random Forest checkpoint are excluded from GitHub, cloud mode automatically falls back to `datasets/sample/` and precomputed real OpenSSL/QACIN/SHAP artifacts (note: native C binary compilation of `openssl_bench` requires local/Docker deployment).
+Connect the GitHub repository with entry point **`app.py`** and Python version from `runtime.txt` (`python-3.12`). Because the full PQCTID dataset files and 82 MB Random Forest checkpoint are excluded from GitHub, cloud mode automatically falls back to `datasets/sample/` and precomputed real OpenSSL/QACIN/SHAP artifacts (note: native C binary compilation of `openssl_bench` requires local/Docker deployment).
 
 ## 5. Key Visualizations
-All 12 publication-grade data graphs (300 DPI PNG) are stored in `visualizations/`:
-- `fig01_pqctid_composition_and_balance.png` through `fig12_mcnemar_and_quantum_mosca.png`
+All **14** publication-grade data graphs (300 DPI PNG) are stored in `visualizations/`:
+- `fig01_pqctid_composition_and_balance.png` through `fig14_robustness_and_governance.png` (including `fig13_calibration_and_ranking.png` and `fig14_robustness_and_governance.png`)
 - Regenerate via `python3 visualizations/generate_visualizations.py`.
 
 ## 6. Scientific Integrity & Limitations
@@ -98,7 +113,7 @@ All 12 publication-grade data graphs (300 DPI PNG) are stored in `visualizations
 - Theoretical quantum exposure (`Shor`/`Grover`/`HNDL`) is never reported as an observed real-world attack.
 - ML probabilities and SHAP attributions do not constitute mathematical proof of cryptographic security.
 - Legal RAG outputs are source-grounded research aids, not legal advice or automatic compliance certification.
-- See [PROJECT_AUDIT.md](PROJECT_AUDIT.md), [FINAL_MIGRATION_REPORT.md](FINAL_MIGRATION_REPORT.md), and [LIMITATIONS_AND_INTEGRITY.md](documentation/LIMITATIONS_AND_INTEGRITY.md).
+- See [PROJECT_AUDIT.md](documentation/audits/PROJECT_AUDIT.md), [FINAL_MIGRATION_REPORT.md](documentation/audits/FINAL_MIGRATION_REPORT.md), [UI_AUDIT.md](documentation/audits/UI_AUDIT.md), [PROOFREADING_RESOLUTION_MATRIX.md](documentation/PROOFREADING_RESOLUTION_MATRIX.md), and [LIMITATIONS_AND_INTEGRITY.md](documentation/LIMITATIONS_AND_INTEGRITY.md).
 
 ## 7. Citation & License
 Released under the [MIT License](LICENSE). Cite as:
@@ -106,6 +121,6 @@ Released under the [MIT License](LICENSE). Cite as:
 @software{pqlgm_ai_2026,
   title  = {PQLGM-AI: Post-Quantum Legal Governance of AI-Driven Blockchain Ecosystems},
   year   = {2026},
-  version = {1.0.0}
+  version = {2.0.0}
 }
 ```

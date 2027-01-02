@@ -37,11 +37,14 @@ datasets/*.parquet
 !datasets/sample/
 !datasets/sample/*
 
-# Large duplicate / bulky checkpoints (compact inference models in models/ stay tracked!)
+# Large duplicate / bulky checkpoints & intermediate probability dumps (compact models/ stay tracked!)
 ai_models/artifacts/*.joblib
 ai_models/artifacts/*.pt
+ai_models/artifacts/*.npz
 qacin_architecture/artifacts/*.pt
+qacin_architecture/artifacts/*.npz
 models/random_forest_vuln.joblib
+catboost_info/
 
 # Compiled platform-specific binaries
 cryptographic_engine/openssl_bench

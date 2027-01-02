@@ -50,12 +50,13 @@ typedef struct {
     double std;
     double median;
     double p95;
+    double p99;
     double min;
     double max;
 } Stats;
 
 static Stats compute_stats(double *arr, int n) {
-    Stats s = {0, 0, 0, 0, 0, 0};
+    Stats s = {0, 0, 0, 0, 0, 0, 0};
     if (n <= 0) return s;
     double sum = 0.0;
     for (int i = 0; i < n; i++) sum += arr[i];
@@ -73,14 +74,16 @@ static Stats compute_stats(double *arr, int n) {
     s.max = copy[n - 1];
     s.median = (n % 2 == 0) ? 0.5 * (copy[n/2 - 1] + copy[n/2]) : copy[n/2];
     int p95_idx = (int)(0.95 * (n - 1));
+    int p99_idx = (int)(0.99 * (n - 1));
     s.p95 = copy[p95_idx];
+    s.p99 = copy[p99_idx];
     free(copy);
     return s;
 }
 
 static void print_stats_json(const char *prefix, Stats s) {
-    printf("\"%s_mean_us\": %.3f, \"%s_std_us\": %.3f, \"%s_median_us\": %.3f, \"%s_p95_us\": %.3f, \"%s_min_us\": %.3f, \"%s_max_us\": %.3f",
-           prefix, s.mean, prefix, s.std, prefix, s.median, prefix, s.p95, prefix, s.min, prefix, s.max);
+    printf("\"%s_mean_us\": %.3f, \"%s_std_us\": %.3f, \"%s_median_us\": %.3f, \"%s_p95_us\": %.3f, \"%s_p99_us\": %.3f, \"%s_min_us\": %.3f, \"%s_max_us\": %.3f",
+           prefix, s.mean, prefix, s.std, prefix, s.median, prefix, s.p95, prefix, s.p99, prefix, s.min, prefix, s.max);
 }
 
 static size_t key_pub_bytes(EVP_PKEY *pkey) {
@@ -196,6 +199,7 @@ static void bench_kem(const char *name, const char *family, int is_pqc, int is_h
     print_stats_json("keygen", s_kg); printf(", ");
     print_stats_json("encap", s_enc); printf(", ");
     print_stats_json("decap", s_dec); printf(", ");
+    printf("\"eq4_total_mean_us\": %.3f, ", s_kg.mean + s_enc.mean + s_dec.mean);
     print_raw_samples("keygen_samples_us", t_kg, iters, 50); printf(", ");
     print_raw_samples("encap_samples_us", t_enc, iters, 50); printf(", ");
     print_raw_samples("decap_samples_us", t_dec, iters, 50);
@@ -281,6 +285,7 @@ static void bench_rsa_oaep(int bits, int iters, int warmup) {
     print_stats_json("keygen", s_kg); printf(", ");
     print_stats_json("encap", s_enc); printf(", ");
     print_stats_json("decap", s_dec); printf(", ");
+    printf("\"eq4_total_mean_us\": %.3f, ", s_kg.mean + s_enc.mean + s_dec.mean);
     print_raw_samples("keygen_samples_us", t_kg, iters, 50); printf(", ");
     print_raw_samples("encap_samples_us", t_enc, iters, 50); printf(", ");
     print_raw_samples("decap_samples_us", t_dec, iters, 50);
@@ -291,6 +296,8 @@ static void bench_rsa_oaep(int bits, int iters, int warmup) {
 
 static void bench_ecdh(const char *label, const char *type_name, const char *group_name, int iters, int warmup) {
     double *t_kg = calloc(iters, sizeof(double));
+    double *t_eph = calloc(iters, sizeof(double));
+    double *t_enc_full = calloc(iters, sizeof(double));
     double *t_der = calloc(iters, sizeof(double));
     size_t pub_sz = 0, priv_sz = 0, ss_sz = 0;
     int verified = 1;
@@ -299,6 +306,7 @@ static void bench_ecdh(const char *label, const char *type_name, const char *gro
 
     for (int i = -warmup; i < iters; i++) {
         EVP_PKEY *a = NULL, *b = NULL;
+        /* Receiver static/session keygen */
         double t0 = now_us();
         if (group_name) {
             EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_from_name(NULL, type_name, NULL);
@@ -317,6 +325,8 @@ static void bench_ecdh(const char *label, const char *type_name, const char *gro
         }
         double t1 = now_us();
 
+        /* Sender ephemeral keygen (part of KEM-equivalent encapsulation!) */
+        double te0 = now_us();
         if (group_name) {
             EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_from_name(NULL, type_name, NULL);
             OSSL_PARAM params[2];
@@ -332,50 +342,72 @@ static void bench_ecdh(const char *label, const char *type_name, const char *gro
             EVP_PKEY_keygen(ctx, &b);
             EVP_PKEY_CTX_free(ctx);
         }
+        double te1 = now_us();
 
+        /* Sender derive (part of encap) */
+        EVP_PKEY_CTX *sctx = EVP_PKEY_CTX_new_from_pkey(NULL, b, NULL);
+        EVP_PKEY_derive_init(sctx);
+        EVP_PKEY_derive_set_peer(sctx, a);
+        size_t slen1 = 0;
+        EVP_PKEY_derive(sctx, NULL, &slen1);
+        unsigned char *ss1 = malloc(slen1);
+        double ts0 = now_us();
+        int ok1 = EVP_PKEY_derive(sctx, ss1, &slen1);
+        double ts1 = now_us();
+        EVP_PKEY_CTX_free(sctx);
+
+        /* Receiver derive (decap equivalent) */
         EVP_PKEY_CTX *dctx = EVP_PKEY_CTX_new_from_pkey(NULL, a, NULL);
         EVP_PKEY_derive_init(dctx);
         EVP_PKEY_derive_set_peer(dctx, b);
-        size_t slen = 0;
-        EVP_PKEY_derive(dctx, NULL, &slen);
-        unsigned char *ss = malloc(slen);
-        double t2 = now_us();
-        int ok = EVP_PKEY_derive(dctx, ss, &slen);
-        double t3 = now_us();
+        size_t slen2 = 0;
+        EVP_PKEY_derive(dctx, NULL, &slen2);
+        unsigned char *ss2 = malloc(slen2);
+        double td0 = now_us();
+        int ok2 = EVP_PKEY_derive(dctx, ss2, &slen2);
+        double td1 = now_us();
         EVP_PKEY_CTX_free(dctx);
 
-        if (ok <= 0) verified = 0;
+        if (ok1 <= 0 || ok2 <= 0 || slen1 != slen2 || memcmp(ss1, ss2, slen1) != 0) verified = 0;
         if (i >= 0) {
             t_kg[i] = t1 - t0;
-            t_der[i] = t3 - t2;
+            t_eph[i] = te1 - te0;
+            t_enc_full[i] = (te1 - te0) + (ts1 - ts0); /* Sender eph keygen + derive */
+            t_der[i] = td1 - td0;                      /* Receiver derive */
             pub_sz = key_pub_bytes(a);
             priv_sz = key_priv_bytes(a);
-            ss_sz = slen;
+            ss_sz = slen1;
         }
-        free(ss);
+        free(ss1);
+        free(ss2);
         EVP_PKEY_free(a);
         EVP_PKEY_free(b);
     }
 
     double cpu_util = (now_us() - wall_start > 0) ? (100.0 * (cpu_us() - cpu_start) / (now_us() - wall_start)) : 0.0;
     Stats s_kg = compute_stats(t_kg, iters);
+    Stats s_eph = compute_stats(t_eph, iters);
+    Stats s_enc = compute_stats(t_enc_full, iters);
     Stats s_der = compute_stats(t_der, iters);
 
     begin_record();
     printf("\"algorithm\": \"%s\", \"family\": \"ECC\", \"category\": \"key_establishment\", ", label);
     printf("\"is_pqc\": false, \"is_hybrid\": false, \"iterations\": %d, \"verified\": %s, ", iters, verified ? "true" : "false");
+    printf("\"operation_note\": \"ECDH/X25519 encap includes sender ephemeral keygen + key derivation; decap is receiver key derivation.\", ");
     printf("\"pub_key_bytes\": %zu, \"priv_key_bytes\": %zu, \"ciphertext_bytes\": %zu, \"shared_secret_bytes\": %zu, \"signature_bytes\": 0, ", pub_sz, priv_sz, pub_sz, ss_sz);
     printf("\"cpu_utilization_pct\": %.2f, \"peak_rss_kb\": %ld, \"throughput_encap_ops_s\": %.2f, \"throughput_decap_ops_s\": %.2f, ",
-           cpu_util, max_rss_kb(), s_der.mean > 0 ? 1e6/s_der.mean : 0.0, s_der.mean > 0 ? 1e6/s_der.mean : 0.0);
+           cpu_util, max_rss_kb(), s_enc.mean > 0 ? 1e6/s_enc.mean : 0.0, s_der.mean > 0 ? 1e6/s_der.mean : 0.0);
     print_stats_json("keygen", s_kg); printf(", ");
-    print_stats_json("encap", s_der); printf(", ");
+    print_stats_json("ephemeral_keygen", s_eph); printf(", ");
+    print_stats_json("encap", s_enc); printf(", ");
     print_stats_json("decap", s_der); printf(", ");
+    printf("\"derive_only_mean_us\": %.3f, \"eq4_total_mean_us\": %.3f, ", s_der.mean, s_kg.mean + s_enc.mean + s_der.mean);
     print_raw_samples("keygen_samples_us", t_kg, iters, 50); printf(", ");
-    print_raw_samples("encap_samples_us", t_der, iters, 50); printf(", ");
+    print_raw_samples("encap_samples_us", t_enc_full, iters, 50); printf(", ");
     print_raw_samples("decap_samples_us", t_der, iters, 50);
     printf("}");
 
-    free(t_kg); free(t_der);
+    free(t_kg); free(t_eph); free(t_enc_full); free(t_der);
 }
 
 static void bench_sig(const char *label, const char *family, const char *key_name, const char *group_name, int rsa_bits, const char *md_name, int is_pqc, int iters, int warmup) {
@@ -584,54 +616,54 @@ int main(void) {
     printf("  \"implementation_source\": \"OpenSSL EVP native C harness (no custom primitives)\",\n");
     printf("  \"results\": [\n");
 
-    /* Key Establishment: Classical + PQC + Hybrid */
-    bench_rsa_oaep(2048, 20, 3);
-    bench_rsa_oaep(3072, 10, 2);
-    bench_rsa_oaep(4096, 6, 1);
-    bench_ecdh("ECDH-P256", "EC", "prime256v1", 120, 10);
-    bench_ecdh("X25519", "X25519", NULL, 200, 10);
+    /* Key Establishment: Classical + PQC + Hybrid (37 benchmark suites, 34 distinct algorithms) */
+    bench_rsa_oaep(2048, 100, 5);
+    bench_rsa_oaep(3072, 25, 2);
+    bench_rsa_oaep(4096, 15, 2);
+    bench_ecdh("ECDH-P256", "EC", "prime256v1", 200, 15);
+    bench_ecdh("X25519", "X25519", NULL, 200, 15);
     bench_kem("ML-KEM-512", "ML-KEM", 1, 0, 200, 15);
     bench_kem("ML-KEM-768", "ML-KEM", 1, 0, 200, 15);
     bench_kem("ML-KEM-1024", "ML-KEM", 1, 0, 200, 15);
-    bench_kem("X25519MLKEM768", "Hybrid-KEM", 1, 1, 150, 10);
-    bench_kem("SecP256r1MLKEM768", "Hybrid-KEM", 1, 1, 120, 10);
+    bench_kem("X25519MLKEM768", "Hybrid-KEM", 1, 1, 200, 15);
+    bench_kem("SecP256r1MLKEM768", "Hybrid-KEM", 1, 1, 200, 15);
 
     /* Symmetric Encryption */
-    bench_aes_gcm("AES-128-GCM", EVP_aes_128_gcm(), 16, 200, 20);
-    bench_aes_gcm("AES-256-GCM", EVP_aes_256_gcm(), 32, 200, 20);
+    bench_aes_gcm("AES-128-GCM", EVP_aes_128_gcm(), 16, 300, 25);
+    bench_aes_gcm("AES-256-GCM", EVP_aes_256_gcm(), 32, 300, 25);
 
     /* Hashing */
-    bench_hash("SHA-256", "SHA-2", EVP_sha256(), 300, 20);
-    bench_hash("SHA3-256", "SHA-3", EVP_sha3_256(), 300, 20);
-    bench_hash("SHA3-512", "SHA-3", EVP_sha3_512(), 300, 20);
+    bench_hash("SHA-256", "SHA-2", EVP_sha256(), 300, 25);
+    bench_hash("SHA3-256", "SHA-3", EVP_sha3_256(), 300, 25);
+    bench_hash("SHA3-512", "SHA-3", EVP_sha3_512(), 300, 25);
 
     /* Digital Signatures: Classical */
-    bench_sig("RSA-2048", "RSA", "RSA", NULL, 2048, "SHA256", 0, 20, 3);
-    bench_sig("RSA-3072", "RSA", "RSA", NULL, 3072, "SHA256", 0, 10, 2);
-    bench_sig("RSA-4096", "RSA", "RSA", NULL, 4096, "SHA256", 0, 6, 1);
-    bench_sig("ECDSA-P256", "ECC", "EC", "prime256v1", 0, "SHA256", 0, 120, 10);
-    bench_sig("ECDSA-P384", "ECC", "EC", "secp384r1", 0, "SHA384", 0, 100, 10);
-    bench_sig("ECDSA-secp256k1", "ECC", "EC", "secp256k1", 0, "SHA256", 0, 120, 10);
+    bench_sig("RSA-2048", "RSA", "RSA", NULL, 2048, "SHA256", 0, 100, 5);
+    bench_sig("RSA-3072", "RSA", "RSA", NULL, 3072, "SHA256", 0, 25, 2);
+    bench_sig("RSA-4096", "RSA", "RSA", NULL, 4096, "SHA256", 0, 15, 2);
+    bench_sig("ECDSA-P256", "ECC", "EC", "prime256v1", 0, "SHA256", 0, 200, 15);
+    bench_sig("ECDSA-P384", "ECC", "EC", "secp384r1", 0, "SHA384", 0, 150, 10);
+    bench_sig("ECDSA-secp256k1", "ECC", "EC", "secp256k1", 0, "SHA256", 0, 200, 15);
     bench_sig("Ed25519", "ECC", "ED25519", NULL, 0, NULL, 0, 200, 15);
 
     /* Digital Signatures: ML-DSA (FIPS 204) */
-    bench_sig("ML-DSA-44", "ML-DSA", "ML-DSA-44", NULL, 0, NULL, 1, 150, 10);
-    bench_sig("ML-DSA-65", "ML-DSA", "ML-DSA-65", NULL, 0, NULL, 1, 150, 10);
-    bench_sig("ML-DSA-87", "ML-DSA", "ML-DSA-87", NULL, 0, NULL, 1, 120, 10);
+    bench_sig("ML-DSA-44", "ML-DSA", "ML-DSA-44", NULL, 0, NULL, 1, 200, 15);
+    bench_sig("ML-DSA-65", "ML-DSA", "ML-DSA-65", NULL, 0, NULL, 1, 200, 15);
+    bench_sig("ML-DSA-87", "ML-DSA", "ML-DSA-87", NULL, 0, NULL, 1, 150, 15);
 
-    /* Digital Signatures: SLH-DSA (FIPS 205) — all 12 parameter sets */
-    bench_sig("SLH-DSA-SHA2-128f", "SLH-DSA", "SLH-DSA-SHA2-128f", NULL, 0, NULL, 1, 10, 2);
-    bench_sig("SLH-DSA-SHA2-128s", "SLH-DSA", "SLH-DSA-SHA2-128s", NULL, 0, NULL, 1, 3, 1);
-    bench_sig("SLH-DSA-SHA2-192f", "SLH-DSA", "SLH-DSA-SHA2-192f", NULL, 0, NULL, 1, 6, 1);
-    bench_sig("SLH-DSA-SHA2-192s", "SLH-DSA", "SLH-DSA-SHA2-192s", NULL, 0, NULL, 1, 2, 1);
-    bench_sig("SLH-DSA-SHA2-256f", "SLH-DSA", "SLH-DSA-SHA2-256f", NULL, 0, NULL, 1, 6, 1);
-    bench_sig("SLH-DSA-SHA2-256s", "SLH-DSA", "SLH-DSA-SHA2-256s", NULL, 0, NULL, 1, 2, 1);
-    bench_sig("SLH-DSA-SHAKE-128f", "SLH-DSA", "SLH-DSA-SHAKE-128f", NULL, 0, NULL, 1, 8, 1);
-    bench_sig("SLH-DSA-SHAKE-128s", "SLH-DSA", "SLH-DSA-SHAKE-128s", NULL, 0, NULL, 1, 2, 1);
-    bench_sig("SLH-DSA-SHAKE-192f", "SLH-DSA", "SLH-DSA-SHAKE-192f", NULL, 0, NULL, 1, 5, 1);
-    bench_sig("SLH-DSA-SHAKE-192s", "SLH-DSA", "SLH-DSA-SHAKE-192s", NULL, 0, NULL, 1, 2, 1);
-    bench_sig("SLH-DSA-SHAKE-256f", "SLH-DSA", "SLH-DSA-SHAKE-256f", NULL, 0, NULL, 1, 5, 1);
-    bench_sig("SLH-DSA-SHAKE-256s", "SLH-DSA", "SLH-DSA-SHAKE-256s", NULL, 0, NULL, 1, 2, 1);
+    /* Digital Signatures: SLH-DSA (FIPS 205) - all 12 parameter sets */
+    bench_sig("SLH-DSA-SHA2-128f", "SLH-DSA", "SLH-DSA-SHA2-128f", NULL, 0, NULL, 1, 100, 5);
+    bench_sig("SLH-DSA-SHA2-128s", "SLH-DSA", "SLH-DSA-SHA2-128s", NULL, 0, NULL, 1, 10, 2);
+    bench_sig("SLH-DSA-SHA2-192f", "SLH-DSA", "SLH-DSA-SHA2-192f", NULL, 0, NULL, 1, 30, 3);
+    bench_sig("SLH-DSA-SHA2-192s", "SLH-DSA", "SLH-DSA-SHA2-192s", NULL, 0, NULL, 1, 8, 1);
+    bench_sig("SLH-DSA-SHA2-256f", "SLH-DSA", "SLH-DSA-SHA2-256f", NULL, 0, NULL, 1, 20, 2);
+    bench_sig("SLH-DSA-SHA2-256s", "SLH-DSA", "SLH-DSA-SHA2-256s", NULL, 0, NULL, 1, 8, 1);
+    bench_sig("SLH-DSA-SHAKE-128f", "SLH-DSA", "SLH-DSA-SHAKE-128f", NULL, 0, NULL, 1, 20, 2);
+    bench_sig("SLH-DSA-SHAKE-128s", "SLH-DSA", "SLH-DSA-SHAKE-128s", NULL, 0, NULL, 1, 5, 1);
+    bench_sig("SLH-DSA-SHAKE-192f", "SLH-DSA", "SLH-DSA-SHAKE-192f", NULL, 0, NULL, 1, 15, 2);
+    bench_sig("SLH-DSA-SHAKE-192s", "SLH-DSA", "SLH-DSA-SHAKE-192s", NULL, 0, NULL, 1, 5, 1);
+    bench_sig("SLH-DSA-SHAKE-256f", "SLH-DSA", "SLH-DSA-SHAKE-256f", NULL, 0, NULL, 1, 10, 1);
+    bench_sig("SLH-DSA-SHAKE-256s", "SLH-DSA", "SLH-DSA-SHAKE-256s", NULL, 0, NULL, 1, 5, 1);
 
     printf("\n  ]\n}\n");
     return 0;
